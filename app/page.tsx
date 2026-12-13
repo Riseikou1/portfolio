@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProjectPreview } from "../components/project-preview";
 import { DocumentViewer } from "../components/document-viewer";
 import { ResumeCard, resumeDocument } from "../components/resume-card";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
@@ -7,7 +8,7 @@ import { ArrowDownIcon, ArrowUpRightIcon } from "../components/ui-icons";
 const researchProject = {
   title: "Research GAP",
   field: "Literature analysis",
-  description: "I built a workflow that searches OpenAlex, extracts supporting passages, and ties potential research gaps back to the papers. Researchers can inspect the evidence and counterexamples before deciding what to investigate next.",
+  description: "I built a tool that retrieves papers from OpenAlex and links each passage to its source. It weighs evidence for and against a proposed research gap so researchers can check the assessment.",
   demo: "https://research-gap.site",
   prominentDemo: true,
 };
@@ -15,7 +16,7 @@ const researchProject = {
 const jarvisProject = {
   title: "Jarvisn’t",
   field: "Language model training",
-  description: "I adapted nanochat to train a 24-layer decoder-only Transformer on four NVIDIA H100 GPUs. I built the RunPod worker that serves the fine-tuned checkpoint and connected it to the web chat.",
+  description: "I adapted nanochat to train a 24-layer decoder-only Transformer on four NVIDIA H100 GPUs. I built a RunPod inference worker to serve the fine-tuned model in a web chat.",
   demo: "https://jarvisnt.vercel.app",
   source: "https://github.com/Riseikou1/Jarvisn-t",
   prominentDemo: true,
@@ -23,7 +24,7 @@ const jarvisProject = {
 
 const smallerProjects = [
   {
-    title: "Hand-tracking canvas",
+    title: "Hand-tracking Canvas",
     field: "Computer vision",
     description: "Draw with hand gestures and export your work as a PNG. I built the browser canvas to process camera frames locally.",
     preview: "/projects/hand-tracking.webp",
@@ -31,7 +32,7 @@ const smallerProjects = [
     source: "https://github.com/Riseikou1/Hand_Tracking_Canvas",
   },
   {
-    title: "Deal detection system",
+    title: "Deal Detection",
     field: "Applied machine learning",
     description: "I built a system that parses store listings, estimates fair prices with machine learning, and flags items priced below the estimate.",
   },
@@ -74,7 +75,7 @@ function ProjectDetails({ title, field, description, demo, source, prominentDemo
   prominentDemo?: boolean;
 }) {
   return (
-    <div className="project-details" data-reveal="">
+    <div className="project-details">
       <p className="project-field">{field}</p>
       <h3>{title}</h3>
       <p>{description}</p>
@@ -84,8 +85,8 @@ function ProjectDetails({ title, field, description, demo, source, prominentDemo
             Live demo <ArrowUpRightIcon />
           </a>
           {source && (
-            <a className="text-link" href={source} target="_blank" rel="noreferrer" aria-label={`Source code for ${title}`}>
-              Source code <ArrowUpRightIcon />
+            <a className="text-link" href={source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${title}`}>
+              GitHub <ArrowUpRightIcon />
             </a>
           )}
         </div>
@@ -102,8 +103,15 @@ export default function Home() {
         <section className="hero" aria-labelledby="intro-title">
           <div className="hero-inner wrap">
             <div className="hero-copy">
-              <h1 id="intro-title">Temuujin <span>Gerelt-Och</span></h1>
-              <p>I’m an AI and data science student at Kookmin University in Seoul. I build tools for research and train language models to understand how they work.</p>
+              <h1 id="intro-title">Temuujin <span>Gerelt-Och<span className="period">.</span></span></h1>
+              <p className="statement">I build research tools and train language models.</p>
+              <p className="affiliation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.8" />
+                </svg>
+                Kookmin University <span>·</span> Seoul, South Korea
+              </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">View work <ArrowDownIcon /></a>
                 <a className="button button-secondary" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
@@ -117,39 +125,39 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="wrap">
-          <section className="section work-section" id="work" aria-labelledby="work-title" data-reveal-scope="" tabIndex={-1}>
-            <h2 id="work-title" data-reveal="">Selected Work</h2>
-            <div className="featured-projects">
-              <article className="featured-project">
-                <figure className="project-preview" data-reveal="" data-reveal-entrance="">
-                  <div className="preview-window">
-                    <Image src="/projects/research-gap-evidence.webp" alt="Research GAP’s sample asks whether retrieval reduces hallucinations in multilingual medical QA. The evidence summary highlights limited coverage of low-resource languages and clinical validation." width={1050} height={617} unoptimized />
-                  </div>
-                  <figcaption>
-                    <p>Research GAP’s public sample analysis</p>
-                    <p>
-                      <a href="https://arxiv.org/abs/2404.05590" target="_blank" rel="noreferrer">MedExpQA</a>, a related benchmark, reported lower medical QA accuracy outside English.
-                    </p>
-                  </figcaption>
-                </figure>
-                <ProjectDetails {...researchProject} />
-              </article>
-              <article className="featured-project">
-                <figure className="project-preview" data-reveal="">
-                  <div className="preview-window">
-                    <Image src="/projects/jarvisnt.webp" alt="Jarvisn’t’s chat page with a message composer and a notice about the experimental model." width={960} height={620} unoptimized />
-                  </div>
-                  <figcaption>Jarvisn’t chat interface</figcaption>
-                </figure>
-                <ProjectDetails {...jarvisProject} />
-              </article>
-            </div>
+        <section className="section work-section" id="work" aria-labelledby="work-title" tabIndex={-1}>
+          <div className="wrap">
+            <h2 id="work-title">Selected <em>Work</em></h2>
+            <article className="featured-project research">
+              <ProjectDetails {...researchProject} />
+              <ProjectPreview
+                title={researchProject.title}
+                src="/projects/research-gap-evidence.webp"
+                alt="The Research GAP sample shows limited evidence on low-resource languages and clinical validation for retrieval-augmented medical question answering."
+                width={1050}
+                height={617}
+                reveal
+              >
+                <a className="text-link accent-link" href="https://arxiv.org/abs/2404.05590" target="_blank" rel="noreferrer">
+                  Related benchmark · MedExpQA <ArrowUpRightIcon />
+                </a>
+              </ProjectPreview>
+            </article>
+            <article className="featured-project jarvis">
+              <ProjectDetails {...jarvisProject} />
+              <ProjectPreview
+                title={jarvisProject.title}
+                src="/projects/jarvisnt.webp"
+                alt="Jarvisn’t chat interface with a message composer and a notice about the experimental model."
+                width={960}
+                height={620}
+              />
+            </article>
             <div className="smaller-projects">
               {smallerProjects.map(({ preview, ...project }) => (
                 <article className={preview ? "smaller-project smaller-project-with-preview" : "smaller-project"} key={project.title}>
                   {preview && (
-                    <div className="small-project-preview" data-reveal="">
+                    <div className="small-project-preview">
                       <Image src={preview} alt="AirDraw drawing canvas with a sample brush stroke" width={530} height={665} unoptimized />
                     </div>
                   )}
@@ -157,17 +165,19 @@ export default function Home() {
                 </article>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="section" id="about" aria-labelledby="about-title" data-reveal-scope="" tabIndex={-1}>
-            <h2 id="about-title" data-reveal="">About</h2>
+        <div className="wrap">
+          <section className="section" id="about" aria-labelledby="about-title" tabIndex={-1}>
+            <h2 id="about-title">About</h2>
             <div className="about-grid">
               <div>
-                <div className="about-copy" data-reveal="">
-                  <p>I study at Kookmin University in Seoul. I like tracing how an idea becomes a working system, from preparing data and training a model to building something people can use.</p>
+                <div className="about-copy">
+                  <p>I study AI and data science at Kookmin University. I like working across the whole process, from preparing training data to building an interface where people can try the model.</p>
                   <p>My research interests are multimodal generative models and world models.</p>
                 </div>
-                <div className="skills" data-reveal="">
+                <div className="skills">
                   <h3>Skills</h3>
                   <dl>
                     {skills.map(({ label, detail }) => (
@@ -183,11 +193,11 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="section" id="credentials" aria-labelledby="certificates-title" data-reveal-scope="" tabIndex={-1}>
-            <h2 id="certificates-title" data-reveal="">Certificates</h2>
+          <section className="section" id="credentials" aria-labelledby="certificates-title" tabIndex={-1}>
+            <h2 id="certificates-title">Certificates</h2>
             <ul className="certificate-gallery">
               {certificateDocuments.map(({ title, date, dateTime, pdf, image, width, height }) => (
-                <li key={pdf} data-reveal="">
+                <li key={pdf}>
                   <a className="certificate-card" href={pdf} target="_blank" rel="noreferrer" data-document-preview="" aria-label={`Preview ${title} certificate`}>
                     <div className="certificate-image">
                       <Image src={image} alt="" width={width} height={height} unoptimized />
@@ -205,12 +215,12 @@ export default function Home() {
             </ul>
           </section>
 
-          <section className="section contact-cta" aria-labelledby="get-in-touch" data-reveal-scope="">
+          <section className="section contact-cta" aria-labelledby="get-in-touch">
             <div>
-              <h2 id="get-in-touch" data-reveal="">Get in touch</h2>
-              <p data-reveal="">I’d like to hear about research projects and opportunities to collaborate.</p>
+              <h2 id="get-in-touch">Get in touch</h2>
+              <p>I’d like to hear about research projects and opportunities to collaborate.</p>
             </div>
-            <a className="button button-primary" href="/contact" data-reveal="">Contact <ArrowUpRightIcon /></a>
+            <a className="button button-primary" href="/contact">Contact <ArrowUpRightIcon /></a>
           </section>
         </div>
       </main>

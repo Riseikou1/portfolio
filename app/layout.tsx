@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
 import { ThemeProvider } from "../components/theme-provider";
-import { ScrollReveals } from "../components/scroll-reveals";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#eae7e0" />
+        <meta name="theme-color" content="#f7f5ef" />
         <script dangerouslySetInnerHTML={{ __html: `
           try {
             if (localStorage.getItem("portfolio-theme") === "dark") {
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
-        <ScrollReveals />
       </body>
     </html>
   );

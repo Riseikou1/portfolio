@@ -13,7 +13,7 @@ export const resumeDocument: PreviewDocument = {
 
 export function ResumeCard({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   return (
-    <aside className="resume-card" aria-labelledby="resume-title" data-reveal="">
+    <aside className="resume-card" aria-labelledby="resume-title">
       <div>
         <Heading id="resume-title">Résumé</Heading>
         <p>Education, technical skills, and selected projects.</p>
