@@ -1,34 +1,48 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
-const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void }>({
-  theme: "light",
+const themeChange = "portfolio-theme-change";
+const ThemeContext = createContext<{ theme: Theme | null; toggleTheme: () => void }>({
+  theme: null,
   toggleTheme: () => {},
 });
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [ready, setReady] = useState(false);
+function readTheme(): Theme {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
 
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("portfolio-theme");
-    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-    setReady(true);
-  }, []);
+function readServerTheme() {
+  return null;
+}
 
-  useEffect(() => {
-    if (!ready) return;
-    document.documentElement.dataset.theme = theme;
+function subscribe(onThemeChange: () => void) {
+  window.addEventListener(themeChange, onThemeChange);
+  return () => window.removeEventListener(themeChange, onThemeChange);
+}
+
+function toggleTheme() {
+  const theme = readTheme() === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+  try {
     window.localStorage.setItem("portfolio-theme", theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      "content",
-      theme === "dark" ? "#111815" : "#f5f5ef",
-    );
-  }, [ready, theme]);
+  } catch {
+    // The theme still applies when the browser blocks storage.
+  }
 
-  const toggleTheme = () => setTheme(current => current === "light" ? "dark" : "light");
+  window.dispatchEvent(new Event(themeChange));
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, readTheme, readServerTheme);
+
+  useEffect(() => {
+    if (!theme) return;
+    const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+    if (paper) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", paper);
+  }, [theme]);
+
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
