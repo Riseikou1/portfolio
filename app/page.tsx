@@ -18,6 +18,7 @@ const jarvisProject = {
   description: "I adapted nanochat to train a 24-layer decoder-only Transformer on four NVIDIA H100 GPUs. I built the RunPod worker that serves the fine-tuned checkpoint and connected it to the web chat.",
   demo: "https://jarvisnt.vercel.app",
   source: "https://github.com/Riseikou1/Jarvisn-t",
+  prominentDemo: true,
 };
 
 const smallerProjects = [
@@ -120,8 +121,8 @@ export default function Home() {
           <section className="section work-section" id="work" aria-labelledby="work-title" data-reveal-scope="" tabIndex={-1}>
             <h2 id="work-title" data-reveal="">Selected Work</h2>
             <div className="featured-projects">
-              <article className="featured-project research-feature">
-                <figure className="project-preview research-preview" data-reveal="" data-reveal-entrance="">
+              <article className="featured-project">
+                <figure className="project-preview" data-reveal="" data-reveal-entrance="">
                   <div className="preview-window">
                     <Image src="/projects/research-gap-evidence.webp" alt="Research GAP’s sample asks whether retrieval reduces hallucinations in multilingual medical QA. The evidence summary highlights limited coverage of low-resource languages and clinical validation." width={1050} height={617} unoptimized />
                   </div>
@@ -134,21 +135,14 @@ export default function Home() {
                 </figure>
                 <ProjectDetails {...researchProject} />
               </article>
-              <article className="featured-project jarvis-feature">
-                <ProjectDetails {...jarvisProject} />
-                <figure className="training-preview" data-reveal="">
-                  <figcaption>
-                    <span>Documented training and evaluation</span>
-                    <a className="text-link accent-link" href={`${jarvisProject.source}#current-status`} target="_blank" rel="noreferrer">
-                      Repository notes <ArrowUpRightIcon />
-                    </a>
-                  </figcaption>
-                  <dl>
-                    <div><dt>Pretraining</dt><dd>Base checkpoint at step 5,568</dd></div>
-                    <div><dt>Fine-tuning</dt><dd>Chat checkpoint at step 467</dd></div>
-                    <div><dt>Evaluation tools</dt><dd>CORE tasks and bits per byte</dd></div>
-                  </dl>
+              <article className="featured-project">
+                <figure className="project-preview" data-reveal="">
+                  <div className="preview-window">
+                    <Image src="/projects/jarvisnt.webp" alt="Jarvisn’t’s chat page with a message composer and a notice about the experimental model." width={960} height={620} unoptimized />
+                  </div>
+                  <figcaption>Jarvisn’t chat interface</figcaption>
                 </figure>
+                <ProjectDetails {...jarvisProject} />
               </article>
             </div>
             <div className="smaller-projects">
