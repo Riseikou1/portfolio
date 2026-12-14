@@ -98,11 +98,11 @@ function Credentials() {
       <div className="documents">
         <div data-group=""><ResumeCard /></div>
         <ul className="certificate-gallery">
-          {certificateDocuments.map(({ title, date, dateTime, pdf, images, width, height }) => (
+          {certificateDocuments.map(({ title, date, dateTime, pdf, previewImage, width, height }) => (
             <li key={pdf} data-group="">
               <a href={pdf} target="_blank" rel="noreferrer" data-document-preview="" aria-label={`Preview ${title} certificate`}>
                 <div className="certificate-image">
-                  <Image src={images[0]} alt="" width={width} height={height} unoptimized />
+                  <Image src={previewImage} alt="" width={width} height={height} unoptimized />
                 </div>
                 <h3>{title}</h3>
                 <p>Udemy · <time dateTime={dateTime}>{date}</time></p>

@@ -30,9 +30,9 @@ function PortfolioDownload({ project }: { project: Project }) {
 
 export function ProjectPortfolio({ project }: { project: Project }) {
   if (!project.portfolio) return null;
-  const { summary, ...document } = project.portfolio;
-  const { pdf, images, width, height } = document;
-  const detail = `PDF · ${images.length} pages`;
+  const { summary, pageCount, ...document } = project.portfolio;
+  const { pdf, previewImage, width, height } = document;
+  const detail = `PDF · ${pageCount} ${pageCount === 1 ? "page" : "pages"}`;
   return (
     <section className="study-grid study-portfolio" aria-labelledby="portfolio-title">
       <div>
@@ -46,15 +46,11 @@ export function ProjectPortfolio({ project }: { project: Project }) {
           <PortfolioDownload project={project} />
         </div>
       </div>
-      <div className="portfolio-pages">
-        {images.map((src, index) => (
-          <a key={src} href={`${pdf}#page=${index + 1}`} target="_blank" rel="noreferrer" data-document-preview=""
-            aria-label={`Preview ${project.title} portfolio, page ${index + 1}`}>
-            <Image src={src} alt="" width={width} height={height} unoptimized />
-          </a>
-        ))}
-      </div>
-      <DocumentViewer documents={[{ ...document, title: project.title, detail }]} />
+      <a className="portfolio-cover" href={pdf} target="_blank" rel="noreferrer" data-document-preview=""
+        aria-label={`Preview ${project.title} portfolio cover`}>
+        <Image src={previewImage} alt="" width={width} height={height} unoptimized />
+      </a>
+      <DocumentViewer documents={[{ ...document, title: `${project.title} portfolio`, detail }]} />
     </section>
   );
 }

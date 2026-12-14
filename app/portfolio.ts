@@ -29,7 +29,7 @@ export const certificateDocuments = certificates.map(({ title, date, dateTime, f
   date,
   dateTime,
   pdf: `/certificates/${file}.pdf`,
-  images: [`/certificates/${file}.png`],
+  previewImage: `/certificates/${file}.png`,
   width: 900,
   height: 670,
 }));
@@ -41,13 +41,14 @@ export const contactLinks = [
   { label: "GitHub", detail: "Riseikou1", href: "https://github.com/Riseikou1", external: true },
 ];
 
-function projectPortfolio(file: string, summary: string) {
+function projectPortfolio(file: string, pageCount: number, summary: string) {
   const path = `/projects/${file}-Portfolio`;
   return {
     summary,
     pdf: `${path}.pdf`,
-    images: [1, 2, 3].map(page => `${path}-${page}.webp`),
-    width: 1240,
+    previewImage: `${path}-1.webp`,
+    pageCount,
+    width: 1241,
     height: 1754,
   };
 }
@@ -59,7 +60,7 @@ export const projects = [
     field: "Literature analysis",
     description: "I built a tool that checks a proposed research gap against published papers. It shows the passages that support the claim and the ones that challenge it.",
     demo: "https://research-gap.site",
-    portfolio: projectPortfolio("Research-GAP", "Follow a question about nighttime lighting and pollination from the first search to the passages behind each finding."),
+    portfolio: projectPortfolio("Research-GAP", 12, "Follow a question about nighttime lighting and pollination through literature search, evidence extraction, and verification against source passages."),
     tech: ["Python", "FastAPI", "OpenAlex", "Next.js"],
     media: {
       src: "/projects/research-gap-evidence.webp",
@@ -76,7 +77,7 @@ export const projects = [
     field: "Language model training",
     description: "I adapted nanochat to train a 24-layer Transformer on four NVIDIA H100 GPUs, then built a web chat where people can try the fine-tuned model.",
     demo: "https://jarvisnt.vercel.app",
-    portfolio: projectPortfolio("Jarvisnt", "See how I trained a model with 1.38 billion parameters, fine-tuned it for conversation, and connected it to a web chat."),
+    portfolio: projectPortfolio("Jarvisnt", 12, "See how I trained a model with 1.38 billion parameters, fine-tuned it for conversation, evaluated its responses, and deployed it in a web chat."),
     source: "https://github.com/Riseikou1/Jarvisn-t",
     tech: ["PyTorch", "BPE", "RunPod", "Next.js"],
     media: {

@@ -344,14 +344,15 @@ p { text-wrap: pretty; }
   border-block: 1px solid var(--line);
 }
 .study-portfolio .eyebrow { margin-bottom: 1rem; color: var(--accent); }
-.portfolio-pages {
+.portfolio-cover {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.3vw, 22px);
-  padding: clamp(14px, 2.5vw, 40px);
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 28rem);
+  padding: clamp(18px, 3vw, 36px);
   background: var(--preview-background);
+  cursor: zoom-in;
 }
-.portfolio-pages a { cursor: zoom-in; }
 
 /* Process and biography */
 .profile .wrap { grid-template-columns: 45% minmax(0,1fr); gap: 10%; }
@@ -365,7 +366,8 @@ p { text-wrap: pretty; }
 .resume-card :is(h2,h3) { font: 500 2rem/1.1 var(--display); letter-spacing: -.04em; }
 .resume-card p { margin-top: .5em; color: var(--muted); font-size: .95rem; }
 .resume-thumbnail { display: block; margin: 26px auto; max-width: 285px; }
-.resume-thumbnail img, .certificate-image img, .portfolio-pages img { width: 100%; box-shadow: var(--preview-shadow); border-radius: 3px; transition: transform .25s; }
+.resume-thumbnail img, .certificate-image img, .portfolio-cover img { width: 100%; box-shadow: var(--preview-shadow); border-radius: 3px; transition: transform .25s; }
+.portfolio-cover img { max-width: 15rem; }
 .resume-actions { justify-content: space-between; gap: 6px 12px; }
 .resume-actions .button { padding-inline: 1.1em; font-size: .9rem; }
 .certificate-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px 5%; }
@@ -375,7 +377,7 @@ p { text-wrap: pretty; }
 .certificate-gallery p { font-size: .84rem; margin-top: 5px; color: var(--muted); }
 .certificate-gallery .text-link { font-size: .86rem; color: var(--accent); gap: .35em; }
 .certificate-gallery a[download] { position: absolute; right: 0; transform: translateY(-100%); }
-:is(.certificate-gallery a,.resume-thumbnail,.portfolio-pages a):is(:hover,:focus-visible) img { transform: translateY(-4px); }
+:is(.certificate-gallery a,.resume-thumbnail,.portfolio-cover):is(:hover,:focus-visible) img { transform: translateY(-4px); }
 
 .contact-cta { min-height: 95svh; display: grid; align-items: center; }
 .contact-cta .lake { mask-image: linear-gradient(transparent,black 35%); }
