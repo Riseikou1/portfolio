@@ -7,7 +7,7 @@ import { ArrowUpRightIcon, CloseIcon } from "./ui-icons";
 
 export type PreviewDocument = {
   pdf: string;
-  image: string;
+  images: string[];
   title: string;
   detail: string;
   width: number;
@@ -18,6 +18,7 @@ export function DocumentViewer({ documents }: { documents: PreviewDocument[] }) 
   const [active, setActive] = useState<PreviewDocument | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
+  const pages = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function openPreview(event: MouseEvent) {
@@ -25,7 +26,7 @@ export function DocumentViewer({ documents }: { documents: PreviewDocument[] }) 
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[data-document-preview]");
       if (!link || typeof dialog.current?.showModal !== "function") return;
 
-      const document = documents.find(item => item.pdf === link.getAttribute("href"));
+      const document = documents.find(item => item.pdf === link.pathname);
       if (!document) return;
 
       event.preventDefault();
@@ -38,7 +39,14 @@ export function DocumentViewer({ documents }: { documents: PreviewDocument[] }) 
   }, [documents]);
 
   useEffect(() => {
-    if (active && !dialog.current?.open) dialog.current?.showModal();
+    if (!active || !dialog.current || !pages.current) return;
+    dialog.current.showModal();
+    // The same #page=N links work in a PDF reader without JavaScript.
+    const page = Number(trigger.current?.hash.slice("#page=".length));
+    const target = pages.current.children[page - 1];
+    if (target) {
+      pages.current.scrollTop = target.getBoundingClientRect().top - pages.current.children[0].getBoundingClientRect().top;
+    }
   }, [active]);
 
   function closePreview() {
@@ -77,8 +85,10 @@ export function DocumentViewer({ documents }: { documents: PreviewDocument[] }) 
             </div>
           </header>
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-          <div className="dialog-image" role="region" aria-label="Document preview" tabIndex={0}>
-            <Image src={active.image} alt={`Full preview of ${active.title}`} width={active.width} height={active.height} unoptimized />
+          <div ref={pages} className="dialog-image" role="region" aria-label="Document preview" tabIndex={0}>
+            {active.images.map((src, index) => (
+              <Image key={src} src={src} alt={`${active.title}, page ${index + 1} of ${active.images.length}`} width={active.width} height={active.height} unoptimized />
+            ))}
           </div>
         </>
       )}

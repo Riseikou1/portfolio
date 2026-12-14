@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { projects } from "../../portfolio";
-import { Preview, ProjectLinks } from "../../../components/projects";
+import { Preview, ProjectLinks, ProjectPortfolio } from "../../../components/projects";
 import { SiteFooter, SiteHeader } from "../../../components/site-chrome";
 import { ArrowUpRightIcon } from "../../../components/ui-icons";
 
@@ -33,6 +33,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
           <div className="media"><Preview project={project} /></div>
         </div>
+        <ProjectPortfolio project={project} />
         {/* Native navigation also works in the vinext Vercel build. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="text-link" href="/work">All work <ArrowUpRightIcon /></a>

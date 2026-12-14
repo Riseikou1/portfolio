@@ -244,7 +244,7 @@ p { text-wrap: pretty; }
 .work-intro { padding-block: clamp(96px,10vw,175px) clamp(140px,15vw,280px); }
 .work-intro .wrap { width: min(80%,1420px); }
 .work-intro h2 { font-size: clamp(3.5rem,7.5vw,8.6rem); }
-.work-intro p, .skills p, .profile p, .contact-cta p, .project-details p:not(.eyebrow), .study-grid p {
+.work-intro p, .skills p, .profile p, .contact-cta p, .project-details p:not(.eyebrow), .study-grid > div > p:not(.eyebrow) {
   margin-top: 1.3em;
   font-size: clamp(1.05rem,1.35vw,1.28rem);
   color: var(--muted);
@@ -338,6 +338,20 @@ p { text-wrap: pretty; }
 .study-grid h2 { font-size: clamp(2rem,3vw,3.4rem); line-height: 1.1; }
 .study-grid p { max-width: 54ch; }
 .study > a { margin-top: 3rem; }
+.study-portfolio {
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-block: 1px solid var(--line);
+}
+.study-portfolio .eyebrow { margin-bottom: 1rem; color: var(--accent); }
+.portfolio-pages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 22px);
+  padding: clamp(14px, 2.5vw, 40px);
+  background: var(--preview-background);
+}
+.portfolio-pages a { cursor: zoom-in; }
 
 /* Process and biography */
 .profile .wrap { grid-template-columns: 45% minmax(0,1fr); gap: 10%; }
@@ -351,7 +365,7 @@ p { text-wrap: pretty; }
 .resume-card :is(h2,h3) { font: 500 2rem/1.1 var(--display); letter-spacing: -.04em; }
 .resume-card p { margin-top: .5em; color: var(--muted); font-size: .95rem; }
 .resume-thumbnail { display: block; margin: 26px auto; max-width: 285px; }
-.resume-thumbnail img, .certificate-image img { width: 100%; box-shadow: var(--preview-shadow); border-radius: 3px; transition: transform .25s; }
+.resume-thumbnail img, .certificate-image img, .portfolio-pages img { width: 100%; box-shadow: var(--preview-shadow); border-radius: 3px; transition: transform .25s; }
 .resume-actions { justify-content: space-between; gap: 6px 12px; }
 .resume-actions .button { padding-inline: 1.1em; font-size: .9rem; }
 .certificate-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px 5%; }
@@ -361,7 +375,7 @@ p { text-wrap: pretty; }
 .certificate-gallery p { font-size: .84rem; margin-top: 5px; color: var(--muted); }
 .certificate-gallery .text-link { font-size: .86rem; color: var(--accent); gap: .35em; }
 .certificate-gallery a[download] { position: absolute; right: 0; transform: translateY(-100%); }
-.certificate-gallery a:is(:hover,:focus-visible) img, .resume-thumbnail:is(:hover,:focus-visible) img { transform: translateY(-4px); }
+:is(.certificate-gallery a,.resume-thumbnail,.portfolio-pages a):is(:hover,:focus-visible) img { transform: translateY(-4px); }
 
 .contact-cta { min-height: 95svh; display: grid; align-items: center; }
 .contact-cta .lake { mask-image: linear-gradient(transparent,black 35%); }
@@ -462,6 +476,8 @@ body:has(.document-dialog[open]) {
 
 .dialog-image {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2.2vw, 25px);
   place-items: center;
   min-height: 0;
   padding: clamp(12px, 2.2vw, 25px);
@@ -581,6 +597,8 @@ body:has(.document-dialog[open]) {
   .project-details p:not(.eyebrow) { margin-top: .75em; }
   .project-details .actions { gap: 8px 13px; margin-top: 20px; }
   .project-details .actions :is(.button,.text-link) { font-size: .86rem; gap: .45em; }
+  .collection .actions .button { padding-inline: 1em; }
+  .study-portfolio .actions { column-gap: 14px; }
   .tech { font-size: .82rem; gap: 6px 10px; }
   .project-preview span { width: 34px; height: 34px; top: 7px; right: 7px; }
 

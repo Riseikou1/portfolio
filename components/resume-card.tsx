@@ -6,7 +6,7 @@ export const resumeDocument: PreviewDocument = {
   title: "Résumé",
   detail: "Temuujin Gerelt-Och",
   pdf: "/resume.pdf",
-  image: "/resume-preview.webp",
+  images: ["/resume-preview.webp"],
   width: 1231,
   height: 1740,
 };
@@ -19,7 +19,7 @@ export function ResumeCard({ heading: Heading = "h3" }: { heading?: "h2" | "h3" 
         <p>Education, technical skills, and selected projects.</p>
       </div>
       <a className="resume-thumbnail" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="" aria-label="Preview résumé">
-        <Image src={resumeDocument.image} alt="" width={resumeDocument.width} height={resumeDocument.height} unoptimized />
+        <Image src={resumeDocument.images[0]} alt="" width={resumeDocument.width} height={resumeDocument.height} unoptimized />
       </a>
       <div className="resume-actions">
         <a className="button button-primary" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
