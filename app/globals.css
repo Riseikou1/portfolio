@@ -152,7 +152,7 @@ p { text-wrap: pretty; }
 
 .theme-toggle, summary { background: none; border: 0; }
 [data-scene] { position: relative; isolation: isolate; overflow: clip; }
-.opening { min-height: 100svh; display: flex; flex-direction: column; }
+.masthead { min-height: 100svh; display: flex; flex-direction: column; }
 .hero { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: space-around; padding-block: 0 6svh; }
 .hero h1 {
   align-self: center;
@@ -187,10 +187,14 @@ p { text-wrap: pretty; }
 .interests li + li::before { content: "/"; margin-left: -1.3em; margin-right: .9em; color: #ec5647; }
 .lake, .lake-print, .lake::after, .petals, .branch { position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .lake, .petals, .branch { z-index: -1; }
-.lake { overflow: hidden; }
+.lake {
+  --landscape: 100%;
+  --shore: calc(var(--horizon) * var(--landscape));
+  overflow: hidden;
+}
 .lake-print { width: max(100%, 166svh); left: 75%; transform: translateX(-75%); }
 .lake-print img { display: block; width: 100%; height: 100%; }
-.lake-print canvas { position: absolute; left: 0; width: 100%; opacity: 0; mask-image: linear-gradient(transparent,#000 9%); }
+.lake-print canvas { opacity: 0; mask-image: linear-gradient(transparent,#000 9%); }
 .lake::after {
   content: "";
   background:
@@ -212,27 +216,48 @@ p { text-wrap: pretty; }
 .petals i:nth-child(7) { left: 43%; scale: .42; }
 
 /* Work */
-.work-intro { padding-block: clamp(108px,14vw,215px) clamp(170px,23vw,375px); }
-.work-intro .wrap { display: flex; justify-content: space-between; width: min(74%,1280px); align-items: center; gap: 28px; }
-.work-intro .lake { inset: 52% 0 0; mask-image: linear-gradient(transparent,black 28%,transparent 95%); }
-.work-intro .lake-print { width: 100%; height: 305%; top: auto; bottom: 0; }
+/* Keep the skyline at hero height. The water below it fills the rest
+   of the opening, including the introduction to the projects. */
+.opening .lake { --landscape: 100svh; }
+.opening .lake-print picture { display: block; height: var(--landscape); }
+.opening .lake-print::before, .lake-print canvas {
+  position: absolute;
+  inset: var(--shore) 0 0;
+  width: 100%;
+  height: calc(100% - var(--shore));
+}
+.opening .lake-print::before {
+  content: "";
+  background: url(/ink/night.webp) center bottom / 100% calc(100% / (1 - var(--horizon))) no-repeat;
+}
+:root .opening .lake::after {
+  background:
+    radial-gradient(ellipse 55vw 40svh at 8% var(--shore), var(--paper) 12%, transparent),
+    linear-gradient(transparent 82%,var(--paper));
+}
+.work-intro { padding-block: clamp(96px,10vw,175px) clamp(140px,15vw,280px); }
+.work-intro .wrap { width: min(80%,1420px); }
+.work-intro h2 { font-size: clamp(3.5rem,7.5vw,8.6rem); }
 .work-intro p, .skills p, .profile p, .contact-cta p, .project-details p:not(.eyebrow), .study-grid p {
   margin-top: 1.3em;
   font-size: clamp(1.05rem,1.35vw,1.28rem);
   color: var(--muted);
   max-width: 42ch;
 }
-.work-intro p { margin: 0; max-width: 32ch; font-size: clamp(1rem,1.25vw,1.2rem); }
-.featured {
+.work-intro p { margin-top: 1.15em; max-width: min(45vw,43ch); font-size: clamp(1.12rem,1.55vw,1.55rem); color: var(--ink); }
+.work-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   background: var(--paper);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 115svh;
-  padding: max(80px,10svh) 9vw;
+  min-height: 100svh;
+  padding: 26px 9vw;
 }
 .branch { inset: auto 0; top: 48%; transform: translateY(-50%); mix-blend-mode: screen; }
-.branch svg { display: block; width: 100%; }
+.branch img { display: block; width: 100%; }
 :root:not([data-theme="dark"]) .branch { mix-blend-mode: multiply; }
 .hand-tracking .branch { top: 42%; }
 .project-grid {
@@ -296,7 +321,7 @@ p { text-wrap: pretty; }
 }
 .project-preview img { width: 100%; transition: transform .3s ease-out; }
 .project-preview span { position: absolute; top: 12px; right: 12px; background: var(--paper); }
-.all-work { text-align: center; margin-top: clamp(38px,8svh,100px); }
+.all-work { text-align: center; padding-block: 36px clamp(72px,10svh,132px); }
 .all-work .button { background-color: var(--paper); }
 .collection h1 { margin-bottom: .55em; }
 .collection article { border-top: 1px solid var(--line); padding-block: 4rem; grid-template-columns: 39% minmax(0,1fr); }
@@ -309,14 +334,6 @@ p { text-wrap: pretty; }
 .study > a { margin-top: 3rem; }
 
 /* Process and biography */
-.skills { border-top: 1px solid var(--line); grid-template-columns: 42% minmax(0,1fr); }
-.skills h2 { max-width: 9em; }
-.skills dl > div { padding: 1.5rem 0; }
-.skills dl > div + div { border-top: 1px solid var(--line); }
-.skills dt { font-size: 1.17rem; font-weight: 600; }
-.skills dd { margin-top: .35rem; color: var(--muted); }
-.process { display: flex; flex-wrap: wrap; gap: 22px 8%; font-size: .92rem; margin-top: 2.7em; font-weight: 550; color: var(--accent); }
-.process li::before { content: ""; display: block; width: 10px; height: 10px; margin: 10px auto 20px; background: var(--accent); border-radius: 50%; outline: 1px solid var(--line); outline-offset: 7px; }
 .profile .wrap { grid-template-columns: 45% minmax(0,1fr); gap: 10%; }
 .profile::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse at 20% 50%,#d5382138,transparent 62%); }
 .portrait img { width: 100%; aspect-ratio: .88; object-fit: cover; object-position: center 62%; border-radius: 0; filter: grayscale(.86); box-shadow: var(--preview-shadow); }
@@ -500,9 +517,9 @@ body:has(.document-dialog[open]) {
   .hero-copy { max-width: 57vw; }
   .interests { gap: 1.6em; font-size: .6rem; }
   .interests li + li::before { margin-left: -1em; margin-right: .4em; }
-  .featured { min-height: auto; padding: 18vw 6vw; }
+  .work-stage { padding: 34px 6vw; }
   .study-grid,
-  .collection article, .skills, .documents { grid-template-columns: minmax(0,1fr); gap: 38px; }
+  .collection article, .documents { grid-template-columns: minmax(0,1fr); gap: 38px; }
   .study-grid, .collection article { max-width: 680px; margin-inline: auto; }
   .project-details p:not(.eyebrow), .study-grid p { max-width: 55ch; }
   .hand-tracking .media { width: min(78%,360px); }
@@ -531,15 +548,23 @@ body:has(.document-dialog[open]) {
   .hero .actions { margin-top: 20px; }
   .hero .button { min-height: 48px; }
   .interests { position: static; flex-wrap: wrap; row-gap: 8px; font-size: min(.61rem,2.35vw); }
-  .opening .lake { top: max(-5svh, 22vw - 14svh); bottom: auto; height: max(69svh, 22rem); mask-image: linear-gradient(transparent,black 21%,black 76%,transparent); }
+  .opening .lake {
+    --landscape: max(69svh,22rem);
+    top: max(-5svh, 22vw - 14svh);
+    mask-image: linear-gradient(transparent,black calc(.21 * var(--landscape)));
+  }
   .opening .lake-print { width: max(100%, 115svh, 37rem); left: 76%; transform: translateX(-76%); }
-  .opening .lake::after { background: linear-gradient(transparent 56%,var(--paper) 96%); }
-  .work-intro { padding-block: 104px 47vw; }
-  .work-intro .wrap { width: 88%; align-items: start; flex-direction: column; }
-  .work-intro .lake { top: 56%; }
-  .work-intro .lake-print { width: 170%; }
+  :root .opening .lake::after {
+    background: linear-gradient(transparent var(--shore),
+      color-mix(in srgb,var(--paper) 74%,transparent) calc(var(--shore) + 16svh),
+      color-mix(in srgb,var(--paper) 50%,transparent) 81%,var(--paper));
+  }
+  .work-intro { padding-block: 96px 36vw; }
+  .work-intro .wrap { width: 88%; }
+  .work-intro h2 { font-size: min(14vw,5rem); }
+  .work-intro p { max-width: 34ch; }
   .project-grid { width: 100%; max-width: 430px; }
-  .featured { padding: 53vw 7vw 60px; }
+  .work-stage { padding: 53vw 7vw 30px; }
   .branch, .hand-tracking .branch { top: 30vw; width: 136%; }
   .jarvisnt .branch { left: -30%; }
   .hand-tracking .branch { left: -8%; }
@@ -567,7 +592,7 @@ body:has(.document-dialog[open]) {
   .certificate-gallery .text-link { min-height: 36px; }
   .study h1 { font-size: 12vw; }
   .collection h1, .contact-intro h1 { font-size: min(16vw,5rem); }
-  .contact-detail, .site-footer a, .tech, .eyebrow, .skills dd { overflow-wrap: anywhere; white-space: normal; }
+  .contact-detail, .site-footer a, .tech, .eyebrow { overflow-wrap: anywhere; white-space: normal; }
 }
 @container (max-width: 23rem) {
   .certificate-gallery { grid-template-columns: 1fr; }

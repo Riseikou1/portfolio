@@ -1,9 +1,19 @@
 export const skills = [
-  { label: "Programming & tools", detail: "Python, JavaScript, Java, C++, Bash, MySQL, Git and GitHub" },
-  { label: "Machine learning", detail: "PyTorch, scikit-learn, neural networks, transformers, cross-attention, computer vision and LLMs" },
-  { label: "Research & data", detail: "Data processing and research synthesis" },
-  { label: "Training & inference", detail: "Exploring the Muon optimizer, FlashAttention-3, multi-GPU training (DDP and FSDP), mixed precision and GPU profiling" },
-];
+  { label: "Languages", tools: [
+    ["Python", "python"], ["JavaScript", "javascript"], ["TypeScript", "typescript"],
+    ["C++", "cplusplus"], ["Java", "java"], ["Bash", "bash"],
+  ] },
+  { label: "AI & machine learning", tools: [
+    ["PyTorch", "pytorch"], ["scikit-learn", "scikitlearn"], ["OpenCV", "opencv"], ["Hugging Face", "huggingface"],
+  ] },
+  { label: "Web & data", tools: [
+    ["React", "react"], ["Next.js", "nextjs"], ["FastAPI", "fastapi"],
+    ["PostgreSQL", "postgresql"], ["MySQL", "mysql"], ["Supabase", "supabase"],
+  ] },
+  { label: "Tools & deployment", tools: [
+    ["Git", "git"], ["GitHub", "github"], ["Linux", "linux"], ["Docker", "docker"], ["Vercel", "vercel"],
+  ] },
+] as const;
 
 const certificates = [
   { title: "Machine Learning A–Z", date: "Nov 2, 2024", dateTime: "2024-11-02", file: "Machine_Learning_Certificate" },

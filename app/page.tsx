@@ -7,82 +7,67 @@ import { Branch, Lake, Petals } from "../components/ink-art";
 import { InkText } from "../components/ink-text";
 import { Preview, ProjectDetails } from "../components/projects";
 import { Motion } from "../components/motion";
-import { projects, skills, certificateDocuments } from "./portfolio";
+import { Skills } from "../components/skills";
+import { projects, certificateDocuments } from "./portfolio";
 
-function Hero() {
+function Opening() {
   return (
     <div className="opening" data-scene="">
+      <link rel="preload" href="/ink/diffusion.webp" as="image" media="(prefers-reduced-motion: no-preference)" />
       <Lake priority />
       <Petals />
-      <SiteHeader home />
-      <section className="hero wrap" aria-labelledby="intro-title" id="main-content" tabIndex={-1}>
-        <h1 id="intro-title" aria-label="Temuujin Gerelt-Och"><InkText>Temuujin</InkText><span className="period">.</span></h1>
-        <div className="hero-copy">
-          <p className="eyebrow"><InkText>AI Researcher</InkText></p>
-          <p className="statement"><InkText>I build research tools and train language models.</InkText></p>
-          <p className="intro"><InkText>I study AI and data science at Kookmin University in Seoul, South Korea.</InkText></p>
-          <div className="actions">
-            <a className="button button-primary" href="#work">View work <ArrowDownIcon /></a>
-            <a className="text-link" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
-              Résumé <ArrowUpRightIcon />
-            </a>
+      <div className="masthead">
+        <SiteHeader home />
+        <section className="hero wrap" aria-labelledby="intro-title" id="main-content" tabIndex={-1}>
+          <h1 id="intro-title" aria-label="Temuujin Gerelt-Och"><InkText>Temuujin</InkText><span className="period">.</span></h1>
+          <div className="hero-copy">
+            <p className="eyebrow"><InkText>AI Researcher</InkText></p>
+            <p className="statement"><InkText>I build research tools and train language models.</InkText></p>
+            <p className="intro"><InkText>I study AI and data science at Kookmin University in Seoul, South Korea.</InkText></p>
+            <div className="actions">
+              <a className="button button-primary" href="#work">View work <ArrowDownIcon /></a>
+              <a className="text-link" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
+                Résumé <ArrowUpRightIcon />
+              </a>
+            </div>
           </div>
+          <ul className="interests" aria-label="Research interests">
+            <li>Language models</li>
+            <li>Multimodal AI</li>
+            <li>World models</li>
+          </ul>
+        </section>
+      </div>
+      <div className="work-intro" id="work" tabIndex={-1}>
+        <div className="wrap" data-group="">
+          <h2 id="work-title"><InkText>Selected work</InkText></h2>
+          <p><InkText>Three projects exploring how machines read papers, learn language, and follow human movement.</InkText></p>
         </div>
-        <ul className="interests" aria-label="Research interests">
-          <li>Language models</li>
-          <li>Multimodal AI</li>
-          <li>World models</li>
-        </ul>
-      </section>
+      </div>
     </div>
   );
 }
 
 function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" tabIndex={-1}>
-      <div className="work-intro" data-scene="">
-        <Lake />
-        <Petals />
-        <div className="wrap" data-group="">
-          <h2 id="work-title"><InkText>Selected work</InkText></h2>
-          <p><InkText>Three projects exploring how machines read papers, learn language, and follow human movement.</InkText></p>
-        </div>
-      </div>
+    <section aria-labelledby="work-title">
       {projects.map((project, index) => (
         <article className={`featured ${project.slug}`} key={project.slug} data-scene="">
-          <Branch index={index} />
-          <Petals />
-          <div className="project-grid" data-group="">
-            <div className="media"><Preview project={project} /></div>
-            <ProjectDetails project={project} index={index} featured />
-          </div>
-          {index === projects.length - 1 && (
-            <div className="all-work" data-group="">
-              {/* Native navigation also works in the vinext Vercel build. */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a className="button button-secondary" href="/work">All work <ArrowUpRightIcon /></a>
+          <div className="work-stage">
+            <Branch index={index} />
+            <Petals />
+            <div className="project-grid">
+              <div className="media"><Preview project={project} /></div>
+              <ProjectDetails project={project} index={index} featured />
             </div>
-          )}
+          </div>
         </article>
       ))}
-    </section>
-  );
-}
-
-function Skills() {
-  return (
-    <section className="wrap section skills" id="skills" aria-labelledby="skills-title" tabIndex={-1}>
-      <div data-group="">
-        <h2 id="skills-title"><InkText>Skills &amp; process</InkText></h2>
-        <p><InkText>I start with a question, run a small experiment, and look for evidence that might change my answer.</InkText></p>
-        <ol className="process">
-          {["Question", "Experiment", "Evaluate"].map(step => <li key={step}>{step}</li>)}
-        </ol>
+      <div className="all-work" data-group="">
+        {/* Native navigation also works in the vinext Vercel build. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="button button-secondary" href="/work">All work <ArrowUpRightIcon /></a>
       </div>
-      <dl data-group="">
-        {skills.map(({ label, detail }) => <div key={label}><dt><InkText>{label}</InkText></dt><dd><InkText>{detail}</InkText></dd></div>)}
-      </dl>
     </section>
   );
 }
@@ -136,7 +121,7 @@ export default function Home() {
   return (
     <>
       <main>
-        <Hero />
+        <Opening />
         <Work />
         <Skills />
         <Profile />

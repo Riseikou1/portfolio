@@ -11,9 +11,10 @@
 @keyframes sway {
   from { transform: translateY(9px); opacity: 0; }
 }
-@keyframes paint {
-  from { mask-position: 100% 0; }
-  to { mask-position: 0 0; }
+/* 56 alpha frames. Each pool has a wet fringe and smaller satellite drops. */
+@keyframes diffuse {
+  from { mask-position: 0 0; }
+  to { mask-position: 0 100%; }
 }
 @keyframes fall {
   0% { opacity: 0; transform: translate(0,0) rotate(-10deg); }
@@ -23,14 +24,9 @@
   76% { transform: translate(-8vw,78svh) rotate(375deg) rotateX(220deg); opacity: .7; }
   100% { transform: translate(-4vw,113svh) rotate(510deg); opacity: 0; }
 }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes vertical { from { transform: scaleY(0); } }
 @keyframes horizontal { from { transform: scaleX(0); } }
 @keyframes paper { from { background-color: transparent; box-shadow: none; } }
-@keyframes ripple {
-  0% { box-shadow: 0 0 0 0 var(--accent), 0 0 0 0 var(--line); }
-  90%,100% { box-shadow: 0 0 0 13px transparent,0 0 0 25px transparent; }
-}
 @keyframes group-end { to { --done: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .arrive .hero .written, .enter .written {
@@ -68,26 +64,33 @@
   .near .petals i:nth-child(5) { animation-delay: -6s; animation-duration: 13s; }
   .near .petals i:nth-child(6) { animation-delay: -13s; animation-duration: 17s; }
   .near .petals i:nth-child(7) { animation-delay: -6.5s; animation-duration: 11s; }
-  .arrive .opening .lake, .enter .project-preview, .portrait.enter img,
-  .work-intro:has(.enter) .lake-print, .contact-cta:has(.enter) .lake-print {
-    mask-image: url(/ink/brush.svg);
-    mask-size: 240% 100%;
-    mask-repeat: no-repeat;
-    animation: paint 1.85s cubic-bezier(.22,.55,.32,1) backwards;
+  /* One screen of travel holds a scene. Taller cards stay in normal flow. */
+  @media (scripting: enabled) {
+    .featured:not(.flow)::after { content: ""; display: block; height: 100svh; }
+    .featured:not(.flow) .work-stage { position: sticky; top: 0; }
   }
-  .branch { translate: 0 calc((var(--progress,1) - 1) * 4svh); transition: translate .5s ease-out; }
-  .branch.enter .stroke { stroke-dasharray: 1; animation: draw 1.7s ease-in-out backwards; }
-  .branch.enter .stroke:nth-of-type(2) { animation: draw 1.4s .65s ease-in-out backwards; }
-  .branch.enter .stroke:nth-of-type(3) { animation: draw 1.25s .95s ease-in-out backwards; }
-  .branch.enter .settled { animation: bloom .5s 1.85s backwards; }
-
+  .work-stage .pending { opacity: 0; pointer-events: none; }
+  .branch { translate: 0 calc((var(--progress,1) - 1) * 3svh); transition: translate .45s ease-out; }
+  .arrive .opening .lake, .enter .project-preview, .portrait.enter img, .branch.enter,
+  .contact-cta:has(.enter) .lake-print {
+    mask-image: url(/ink/diffusion.webp);
+    mask-size: 100% 5600%;
+    mask-repeat: no-repeat;
+    mask-position: 0 100%;
+    animation: diffuse 1.95s steps(55, end) backwards;
+  }
+  .branch.enter { animation: group-end 2450ms, diffuse 2.35s steps(55, end) backwards; }
+  .jarvisnt .branch.enter { scale: -1 1; }
+  .jarvisnt .branch.enter img { transform: scaleX(-1); }
+  .hand-tracking .branch.enter { transform: translateY(50%); scale: 1 -1; }
+  .hand-tracking .branch.enter img { transform: scaleY(-1); }
   .enter { animation: group-end 2550ms; }
   .enter p { --when: 250ms; --pace: 1150ms; }
   .project-grid.enter { animation: group-end 2700ms, paper .95s .2s backwards; }
   .project-grid.enter::before { animation: vertical 1.05s ease-in-out backwards; transform-origin: top; }
   .project-grid.enter::after, .enter .story::before { animation: horizontal 1.1s .1s ease-in-out backwards; transform-origin: left; }
   .jarvisnt .project-grid.enter::after { transform-origin: right; }
-  .enter .project-preview { animation-duration: 1.28s; animation-delay: .32s; }
+  .enter .project-preview { animation-duration: 1.55s; animation-delay: .18s; }
   .project-grid.enter .eyebrow { --when: 620ms; --pace: 480ms; }
   .project-grid.enter .eyebrow > span:first-child { animation: bloom .6s .6s backwards; }
   .project-grid.enter h3 { --when: 790ms; --pace: 580ms; }
@@ -103,14 +106,6 @@
   .enter .story { --delay: 1.8s; }
   .enter > .resume-card, .certificate-gallery li.enter > a { --delay: .08s; }
   .profile .enter p + p { --when: 850ms; }
-  .skills dl.enter > div:nth-child(2) { --when: 180ms; }
-  .skills dl.enter > div:nth-child(3) { --when: 360ms; }
-  .skills dl.enter > div:nth-child(4) { --when: 540ms; }
-  .skills dl.enter dd { --pace: 1180ms; }
-  .enter .process li { animation: sway .55s .6s backwards; }
-  .enter .process li::before { animation: ripple 1.45s .7s; }
-  .enter .process li:nth-child(2)::before { animation-delay: .9s; }
-  .enter .process li:last-child::before { animation-delay: 1.1s; }
   @media (hover: hover) and (pointer: fine) {
     .project-preview:hover img { transform: scale(1.035); }
     .project-preview:hover { transform: translateY(-3px); }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
+import "./skills.css";
 import "./motion.css";
 import { ThemeProvider } from "../components/theme-provider";
 

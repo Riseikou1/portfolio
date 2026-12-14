@@ -18,6 +18,7 @@ export function Water({ horizon }: { horizon: number }) {
     let front: Float32Array, back: Float32Array;
     let original: Uint8ClampedArray, output: ImageData;
     let w = 0, h = 0, frame = 0, stopAt = 0, last = 0;
+    let left = 0, right = 0, top = 0, bottom = 0;
 
     function reset() {
       cancelAnimationFrame(frame);
@@ -28,6 +29,9 @@ export function Water({ horizon }: { horizon: number }) {
     function prepare(rect: DOMRect) {
       w = canvas.width = Math.min(1440, Math.round(rect.width));
       h = canvas.height = Math.round(rect.height * w / rect.width);
+      left = w;
+      top = h;
+      right = bottom = 0;
       const start = source.naturalHeight * horizon;
       ctx.drawImage(source, 0, start, source.naturalWidth, source.naturalHeight - start, 0, 0, w, h);
       original = ctx.getImageData(0, 0, w, h).data;
@@ -38,9 +42,15 @@ export function Water({ horizon }: { horizon: number }) {
     }
 
     function step() {
+      // A wave travels at most one pixel per step. Only update the part
+      // of the lake it can reach, even when the surface spans two screens.
+      left = Math.max(1, left - 1);
+      right = Math.min(w - 1, right + 1);
+      top = Math.max(1, top - 1);
+      bottom = Math.min(h - 1, bottom + 1);
       // A wider horizontal spread gives the ripples perspective.
-      for (let y = 1; y < h-1; y++) {
-        for (let i = y*w+1; i < (y+1)*w-1; i++) {
+      for (let y = top; y < bottom; y++) {
+        for (let i = y*w+left; i < y*w+right; i++) {
           back[i] = ((front[i-1] + front[i+1]) * .79 + (front[i-w] + front[i+w]) * .21 - back[i]) * .98;
         }
       }
@@ -54,8 +64,8 @@ export function Water({ horizon }: { horizon: number }) {
       last = time;
       for (let i = 0; i < 3; i++) step();
       const pixels = output.data;
-      for (let y = 1; y < h-1; y++) {
-        for (let x = 1; x < w-1; x++) {
+      for (let y = top; y < bottom; y++) {
+        for (let x = left; x < right; x++) {
           const i = y*w+x;
           const dx = front[i-1] - front[i+1];
           const dy = front[i-w] - front[i+w];
@@ -68,7 +78,7 @@ export function Water({ horizon }: { horizon: number }) {
           pixels[i*4+2] = original[src+2] + light;
         }
       }
-      ctx.putImageData(output, 0, 0);
+      ctx.putImageData(output, 0, 0, left, top, right-left, bottom-top);
       canvas.style.opacity = "1";
     }
 
@@ -80,6 +90,10 @@ export function Water({ horizon }: { horizon: number }) {
       const cx = Math.round((event.clientX - rect.left) * w / rect.width);
       const cy = Math.round((event.clientY - rect.top) * h / rect.height);
       const force = event.type === "pointerdown" ? 16 : 6;
+      left = Math.min(left, cx - 12);
+      right = Math.max(right, cx + 13);
+      top = Math.min(top, cy - 6);
+      bottom = Math.max(bottom, cy + 7);
       for (let y = -6; y <= 6; y++) {
         for (let x = -12; x <= 12; x++) {
           if (cy+y < 1 || cy+y >= h-1 || cx+x < 1 || cx+x >= w-1) continue;
@@ -104,5 +118,5 @@ export function Water({ horizon }: { horizon: number }) {
       scene.removeEventListener("pointerdown", disturb);
     };
   }, [horizon]);
-  return <canvas ref={ref} style={{ top: `${horizon * 100}%`, height: `${(1-horizon) * 100}%` }} />;
+  return <canvas ref={ref} />;
 }
