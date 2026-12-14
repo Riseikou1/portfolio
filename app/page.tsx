@@ -38,7 +38,7 @@ function Opening() {
           </ul>
         </section>
       </div>
-      <div className="work-intro" id="work" tabIndex={-1}>
+      <div className="work-intro" id="work" data-stop="work" tabIndex={-1}>
         <div className="wrap" data-group="">
           <h2 id="work-title"><InkText>Selected work</InkText></h2>
           <p><InkText>Three projects exploring how machines read papers, learn language, and follow human movement.</InkText></p>
@@ -52,7 +52,7 @@ function Work() {
   return (
     <section aria-labelledby="work-title">
       {projects.map((project, index) => (
-        <article className={`featured ${project.slug}`} key={project.slug} data-scene="">
+        <article className={`featured ${project.slug}`} key={project.slug} data-stop={project.slug} data-scene="">
           <div className="work-stage">
             <Branch index={index} />
             <Petals />
@@ -74,7 +74,7 @@ function Work() {
 
 function Profile() {
   return (
-    <section className="section profile" id="about" aria-labelledby="about-title" tabIndex={-1} data-scene="">
+    <section className="section profile" id="about" data-stop="about" aria-labelledby="about-title" tabIndex={-1} data-scene="">
       <Petals />
       <div className="wrap">
         <div className="portrait" data-group="">
@@ -93,7 +93,7 @@ function Profile() {
 
 function Credentials() {
   return (
-    <section className="section wrap" id="credentials" aria-labelledby="certificates-title" tabIndex={-1}>
+    <section className="section wrap" id="credentials" data-stop="credentials" aria-labelledby="certificates-title" tabIndex={-1}>
       <div data-group=""><h2 id="certificates-title"><InkText>Résumé &amp; certificates</InkText></h2></div>
       <div className="documents">
         <div data-group=""><ResumeCard /></div>
@@ -126,7 +126,7 @@ export default function Home() {
         <Skills />
         <Profile />
         <Credentials />
-        <section className="contact-cta" aria-labelledby="get-in-touch" data-scene="">
+        <section className="contact-cta" data-stop="contact" aria-labelledby="get-in-touch" data-scene="">
           <Lake moon />
           <Petals />
           <div className="wrap" data-group="">

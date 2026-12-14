@@ -128,7 +128,13 @@ p { text-wrap: pretty; }
   min-height: clamp(86px, 7.4vw, 114px);
 }
 .wordmark { margin-right: auto; gap: 14px; font-size: 1.08rem; letter-spacing: -.035em; font-weight: 550; }
-.wordmark svg { color: var(--accent); width: 38px; transform: rotate(-3deg); }
+.wordmark .mark {
+  width: 46px;
+  aspect-ratio: 56 / 48;
+  background: var(--accent);
+  mask: url(/gt.svg) center / contain no-repeat;
+  transform: rotate(-3deg);
+}
 .site-nav { gap: clamp(24px,2.5vw,54px); }
 .site-nav a { display: flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 480; }
 .header-tools { gap: 20px; margin-left: 10px; }
@@ -538,7 +544,7 @@ body:has(.document-dialog[open]) {
   .theme-toggle, summary { width: 38px; height: 38px; }
   .site-header { gap: 6px; flex-wrap: wrap; padding-block: 10px; min-height: 70px; }
   h2 { font-size: min(3.1rem,12vw); }
-  .wordmark span { display: none; }
+  .wordmark span:not(.mark) { display: none; }
   .header-tools .button { font-size: .68rem; }
   .hero { padding: 5svh 0 3svh; gap: 6vw; justify-content: flex-start; }
   .hero h1 { font-size: 20vw; }

@@ -17,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     icons: {
       icon: [
+        { url: "/gt.svg", sizes: "any", type: "image/svg+xml" },
         { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
         { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
         { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },

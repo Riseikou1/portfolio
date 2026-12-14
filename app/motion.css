@@ -64,13 +64,9 @@
   .near .petals i:nth-child(5) { animation-delay: -6s; animation-duration: 13s; }
   .near .petals i:nth-child(6) { animation-delay: -13s; animation-duration: 17s; }
   .near .petals i:nth-child(7) { animation-delay: -6.5s; animation-duration: 11s; }
-  /* One screen of travel holds a scene. Taller cards stay in normal flow. */
-  @media (scripting: enabled) {
-    .featured:not(.flow)::after { content: ""; display: block; height: 100svh; }
-    .featured:not(.flow) .work-stage { position: sticky; top: 0; }
-  }
+  /* A second swipe during a reveal can't build up downward momentum. */
+  [data-revealing] main { touch-action: pan-down pinch-zoom; }
   .work-stage .pending { opacity: 0; pointer-events: none; }
-  .branch { translate: 0 calc((var(--progress,1) - 1) * 3svh); transition: translate .45s ease-out; }
   .arrive .opening .lake, .enter .project-preview, .portrait.enter img, .branch.enter,
   .contact-cta:has(.enter) .lake-print {
     mask-image: url(/ink/diffusion.webp);
@@ -80,10 +76,6 @@
     animation: diffuse 1.95s steps(55, end) backwards;
   }
   .branch.enter { animation: group-end 2450ms, diffuse 2.35s steps(55, end) backwards; }
-  .jarvisnt .branch.enter { scale: -1 1; }
-  .jarvisnt .branch.enter img { transform: scaleX(-1); }
-  .hand-tracking .branch.enter { transform: translateY(50%); scale: 1 -1; }
-  .hand-tracking .branch.enter img { transform: scaleY(-1); }
   .enter { animation: group-end 2550ms; }
   .enter p { --when: 250ms; --pace: 1150ms; }
   .project-grid.enter { animation: group-end 2700ms, paper .95s .2s backwards; }
