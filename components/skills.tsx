@@ -64,7 +64,7 @@ export function Skills() {
   }, [active]);
 
   return (
-    <section className="wrap section skills" id="skills" data-stop="skills" aria-labelledby="skills-title" tabIndex={-1}>
+    <section className="wrap section skills" id="skills" aria-labelledby="skills-title" tabIndex={-1}>
       <div data-group="">
         <h2 id="skills-title"><InkText>Skills &amp; process</InkText></h2>
         <p><InkText>I start with a question, run a small experiment, and look for evidence that might change my answer.</InkText></p>

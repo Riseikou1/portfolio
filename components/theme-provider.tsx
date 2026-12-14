@@ -10,7 +10,7 @@ const ThemeContext = createContext<{ theme: Theme | null; toggleTheme: () => voi
 });
 
 function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function readServerTheme() {

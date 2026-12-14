@@ -70,10 +70,10 @@
   background: var(--surface);
   transition: border-color .2s, box-shadow .2s;
 }
-[data-theme="dark"] .skill-tile { background: #1c1c20; border-color: #ffffff24; }
+:where(:root):not([data-theme="light"]) .skill-tile { background: #1c1c20; border-color: #ffffff24; }
 .skill-tile img { width: 58%; height: 58%; object-fit: contain; transition: transform .2s; }
-[data-theme="dark"] .skill-tile :is([src$="/mysql.svg"], [src$="/java.svg"]) { filter: brightness(1.6); }
-[data-theme="dark"] .skill-tile :is([src$="/github.svg"],[src$="/bash.svg"],[src$="/vercel.svg"],[src$="/nextjs.svg"]) { filter: invert(1); }
+:where(:root):not([data-theme="light"]) .skill-tile :is([src$="/mysql.svg"], [src$="/java.svg"]) { filter: brightness(1.6); }
+:where(:root):not([data-theme="light"]) .skill-tile :is([src$="/github.svg"],[src$="/bash.svg"],[src$="/vercel.svg"],[src$="/nextjs.svg"]) { filter: invert(1); }
 .skill-tile span {
   display: none;
   position: absolute;

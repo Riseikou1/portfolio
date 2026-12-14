@@ -44,7 +44,10 @@ export function ProjectPreview({ title, children, ...image }: ProjectPreviewProp
         className="document-dialog screenshot-dialog"
         ref={dialog}
         aria-label={`${title} screenshot`}
-        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onClose={() => {
+          // The native close event can arrive after focus moved to another link.
+          if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true });
+        }}
       >
         <header className="dialog-header">
           <div>

@@ -5,7 +5,7 @@ import { MoonIcon, SunIcon } from "./ui-icons";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const isDark = theme !== "light";
 
   return (
     <button

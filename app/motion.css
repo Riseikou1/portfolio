@@ -16,6 +16,10 @@
   from { mask-position: 0 0; }
   to { mask-position: 0 100%; }
 }
+@keyframes brush-across {
+  from { mask-position: 100% 0; }
+  to { mask-position: 0 0; }
+}
 @keyframes fall {
   0% { opacity: 0; transform: translate(0,0) rotate(-10deg); }
   10% { opacity: .92; }
@@ -64,10 +68,12 @@
   .near .petals i:nth-child(5) { animation-delay: -6s; animation-duration: 13s; }
   .near .petals i:nth-child(6) { animation-delay: -13s; animation-duration: 17s; }
   .near .petals i:nth-child(7) { animation-delay: -6.5s; animation-duration: 11s; }
-  /* A second swipe during a reveal can't build up downward momentum. */
-  [data-revealing] main { touch-action: pan-down pinch-zoom; }
-  .work-stage .pending { opacity: 0; pointer-events: none; }
-  .arrive .opening .lake, .enter .project-preview, .portrait.enter img, .branch.enter,
+  .work-stage.pending, .portrait.pending { opacity: 0; pointer-events: none; }
+  .portrait.enter img {
+    mask: url(/ink/brush.svg) 0 0 / 260% 100% no-repeat;
+    animation: brush-across 2.1s cubic-bezier(.28,.06,.35,1) both;
+  }
+  .arrive .opening .lake, .enter .project-preview, .work-stage.enter .branch,
   .contact-cta:has(.enter) .lake-print {
     mask-image: url(/ink/diffusion.webp);
     mask-size: 100% 5600%;
@@ -75,26 +81,29 @@
     mask-position: 0 100%;
     animation: diffuse 1.95s steps(55, end) backwards;
   }
-  .branch.enter { animation: group-end 2450ms, diffuse 2.35s steps(55, end) backwards; }
+  .work-stage.enter .branch { animation-duration: 2.35s; }
+  .jarvisnt .work-stage.enter .branch { scale: -1 1; }
+  .jarvisnt .work-stage.enter .branch img { transform: scaleX(-1); }
   .enter { animation: group-end 2550ms; }
   .enter p { --when: 250ms; --pace: 1150ms; }
-  .project-grid.enter { animation: group-end 2700ms, paper .95s .2s backwards; }
-  .project-grid.enter::before { animation: vertical 1.05s ease-in-out backwards; transform-origin: top; }
-  .project-grid.enter::after, .enter .story::before { animation: horizontal 1.1s .1s ease-in-out backwards; transform-origin: left; }
-  .jarvisnt .project-grid.enter::after { transform-origin: right; }
-  .enter .project-preview { animation-duration: 1.55s; animation-delay: .18s; }
-  .project-grid.enter .eyebrow { --when: 620ms; --pace: 480ms; }
-  .project-grid.enter .eyebrow > span:first-child { animation: bloom .6s .6s backwards; }
-  .project-grid.enter h3 { --when: 790ms; --pace: 580ms; }
-  .project-grid.enter .project-details p:not(.eyebrow) { --when: 1000ms; --pace: 1200ms; }
-  .enter .tech li, .project-grid.enter .actions, .enter .story, .enter > .button, .enter > .resume-card, .certificate-gallery li.enter > a {
+  .work-stage.enter { animation-duration: 2700ms; }
+  .work-stage.enter .project-grid { animation: paper .95s .2s backwards; }
+  .work-stage.enter .project-grid::before { animation: vertical 1.05s ease-in-out backwards; transform-origin: top; }
+  .work-stage.enter .project-grid::after, .enter .story::before { animation: horizontal 1.1s .1s ease-in-out backwards; transform-origin: left; }
+  .jarvisnt .work-stage.enter .project-grid::after { transform-origin: right; }
+  .work-stage.enter .project-preview { animation-duration: 1.85s; }
+  .work-stage.enter .project-grid .eyebrow { --when: 620ms; --pace: 480ms; }
+  .work-stage.enter .project-grid .eyebrow > span:first-child { animation: bloom .6s .6s backwards; }
+  .work-stage.enter .project-grid h3 { --when: 790ms; --pace: 580ms; }
+  .work-stage.enter .project-grid .project-details p:not(.eyebrow) { --when: 1000ms; --pace: 1200ms; }
+  .enter .tech li, .work-stage.enter .project-grid .actions, .enter .story, .enter > .button, .enter > .resume-card, .certificate-gallery li.enter > a {
     animation: bloom .6s var(--delay, .8s) backwards;
   }
   .enter .tech li { --delay: 1.45s; }
   .enter .tech li:nth-child(2) { --delay: 1.55s; }
   .enter .tech li:nth-child(3) { --delay: 1.65s; }
   .enter .tech li:nth-child(4) { --delay: 1.75s; }
-  .project-grid.enter .actions { --delay: 1.65s; }
+  .work-stage.enter .project-grid .actions { --delay: 1.65s; }
   .enter .story { --delay: 1.8s; }
   .enter > .resume-card, .certificate-gallery li.enter > a { --delay: .08s; }
   .profile .enter p + p { --when: 850ms; }
