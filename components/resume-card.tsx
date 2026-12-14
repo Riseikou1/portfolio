@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { PreviewDocument } from "./document-viewer";
-import { ArrowUpRightIcon } from "./ui-icons";
+import { ArrowDownIcon, ArrowUpRightIcon } from "./ui-icons";
 
 export const resumeDocument: PreviewDocument = {
   title: "Résumé",
@@ -23,10 +23,10 @@ export function ResumeCard({ heading: Heading = "h3" }: { heading?: "h2" | "h3" 
       </a>
       <div className="resume-actions">
         <a className="button button-primary" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
-          Preview résumé <ArrowUpRightIcon />
+          View résumé <ArrowUpRightIcon />
         </a>
-        <a className="text-link accent-link" href={resumeDocument.pdf} target="_blank" rel="noreferrer">
-          Open PDF <ArrowUpRightIcon />
+        <a className="text-link accent-link" href={resumeDocument.pdf} download>
+          Download <ArrowDownIcon />
         </a>
       </div>
     </aside>

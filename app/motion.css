@@ -1,0 +1,124 @@
+/* The leading edge travels across each word and cools from red to paper. */
+@keyframes write {
+  0% { background-position: 100% 0; filter: drop-shadow(0 0 .3em #ff2b08); }
+  65% { filter: drop-shadow(0 0 .26em #f32d11ab); }
+  100% { background-position: 0 0; filter: drop-shadow(0 0 .24em transparent); }
+}
+@keyframes bloom {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes sway {
+  from { transform: translateY(9px); opacity: 0; }
+}
+@keyframes paint {
+  from { mask-position: 100% 0; }
+  to { mask-position: 0 0; }
+}
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0,0) rotate(-10deg); }
+  10% { opacity: .92; }
+  30% { transform: translate(-6vw,35svh) rotate(160deg) rotateX(25deg); }
+  51% { transform: translate(-2vw,54svh) rotate(210deg) rotateX(140deg); }
+  76% { transform: translate(-8vw,78svh) rotate(375deg) rotateX(220deg); opacity: .7; }
+  100% { transform: translate(-4vw,113svh) rotate(510deg); opacity: 0; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes vertical { from { transform: scaleY(0); } }
+@keyframes horizontal { from { transform: scaleX(0); } }
+@keyframes paper { from { background-color: transparent; box-shadow: none; } }
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 var(--accent), 0 0 0 0 var(--line); }
+  90%,100% { box-shadow: 0 0 0 13px transparent,0 0 0 25px transparent; }
+}
+@keyframes group-end { to { --done: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .arrive .hero .written, .enter .written {
+    -webkit-text-fill-color: transparent;
+    background: linear-gradient(92deg, currentColor 0% 36%, #ff5032 46%, #fe371a80 53%, transparent 62% 100%) 0 0 / 295% 100%;
+    background-clip: text;
+    animation: write calc(400ms + var(--length) * var(--pace, 760ms)) linear
+      calc(var(--when, 0ms) + var(--at) * var(--pace, 760ms)) backwards;
+  }
+  .arrive .hero h1 { --when: 300ms; --pace: 1440ms; text-shadow: none; }
+  .arrive .hero h1 .written { animation-timing-function: ease-in-out; }
+  .arrive .hero .period { animation: bloom .55s 1.66s backwards; }
+  .arrive .hero .eyebrow { --when: 1220ms; --pace: 450ms; }
+  .arrive .hero .eyebrow::before { animation: bloom .45s 1.2s backwards; }
+  .arrive .statement { --when: 1450ms; --pace: 1040ms; }
+  .arrive .intro { --when: 1800ms; --pace: 1200ms; }
+  .arrive .hero .actions { animation: sway .6s 2.1s backwards; }
+  .arrive .interests li { animation: sway .65s 2.25s backwards; }
+  .arrive .interests li:nth-child(2) { animation-delay: 2.4s; }
+  .arrive .interests li:last-child { animation-delay: 2.55s; }
+  .arrive :is(.wordmark,.site-header > .site-nav a,.header-tools > *),
+  .mobile-menu[open] .site-nav, .mobile-menu[open] a { animation: sway .45s var(--delay, .28s) backwards; }
+  .site-nav a:first-child { --delay: .36s; }
+  .site-nav a:nth-child(2) { --delay: .44s; }
+  .site-nav a:nth-child(3) { --delay: .52s; }
+  .site-nav a:nth-child(4) { --delay: .6s; }
+  .header-tools > * { --delay: .7s; }
+  .mobile-menu[open] .site-nav { animation-duration: 155ms; animation-delay: 0s; }
+  .mobile-menu[open] a { animation-duration: 220ms; animation-delay: calc(var(--delay) - .33s); }
+
+  .near .petals i { animation: fall 15s -3s linear infinite; }
+  .near .petals i:nth-child(2) { animation-delay: -11s; animation-duration: 21s; }
+  .near .petals i:nth-child(3) { animation-delay: -2s; animation-duration: 12s; }
+  .near .petals i:nth-child(4) { animation-delay: -9s; animation-duration: 16s; }
+  .near .petals i:nth-child(5) { animation-delay: -6s; animation-duration: 13s; }
+  .near .petals i:nth-child(6) { animation-delay: -13s; animation-duration: 17s; }
+  .near .petals i:nth-child(7) { animation-delay: -6.5s; animation-duration: 11s; }
+  .arrive .opening .lake, .enter .project-preview, .portrait.enter img,
+  .work-intro:has(.enter) .lake-print, .contact-cta:has(.enter) .lake-print {
+    mask-image: url(/ink/brush.svg);
+    mask-size: 240% 100%;
+    mask-repeat: no-repeat;
+    animation: paint 1.85s cubic-bezier(.22,.55,.32,1) backwards;
+  }
+  .branch { translate: 0 calc((var(--progress,1) - 1) * 4svh); transition: translate .5s ease-out; }
+  .branch.enter .stroke { stroke-dasharray: 1; animation: draw 1.7s ease-in-out backwards; }
+  .branch.enter .stroke:nth-of-type(2) { animation: draw 1.4s .65s ease-in-out backwards; }
+  .branch.enter .stroke:nth-of-type(3) { animation: draw 1.25s .95s ease-in-out backwards; }
+  .branch.enter .settled { animation: bloom .5s 1.85s backwards; }
+
+  .enter { animation: group-end 2550ms; }
+  .enter p { --when: 250ms; --pace: 1150ms; }
+  .project-grid.enter { animation: group-end 2700ms, paper .95s .2s backwards; }
+  .project-grid.enter::before { animation: vertical 1.05s ease-in-out backwards; transform-origin: top; }
+  .project-grid.enter::after, .enter .story::before { animation: horizontal 1.1s .1s ease-in-out backwards; transform-origin: left; }
+  .jarvisnt .project-grid.enter::after { transform-origin: right; }
+  .enter .project-preview { animation-duration: 1.28s; animation-delay: .32s; }
+  .project-grid.enter .eyebrow { --when: 620ms; --pace: 480ms; }
+  .project-grid.enter .eyebrow > span:first-child { animation: bloom .6s .6s backwards; }
+  .project-grid.enter h3 { --when: 790ms; --pace: 580ms; }
+  .project-grid.enter .project-details p:not(.eyebrow) { --when: 1000ms; --pace: 1200ms; }
+  .enter .tech li, .project-grid.enter .actions, .enter .story, .enter > .button, .enter > .resume-card, .certificate-gallery li.enter > a {
+    animation: bloom .6s var(--delay, .8s) backwards;
+  }
+  .enter .tech li { --delay: 1.45s; }
+  .enter .tech li:nth-child(2) { --delay: 1.55s; }
+  .enter .tech li:nth-child(3) { --delay: 1.65s; }
+  .enter .tech li:nth-child(4) { --delay: 1.75s; }
+  .project-grid.enter .actions { --delay: 1.65s; }
+  .enter .story { --delay: 1.8s; }
+  .enter > .resume-card, .certificate-gallery li.enter > a { --delay: .08s; }
+  .profile .enter p + p { --when: 850ms; }
+  .skills dl.enter > div:nth-child(2) { --when: 180ms; }
+  .skills dl.enter > div:nth-child(3) { --when: 360ms; }
+  .skills dl.enter > div:nth-child(4) { --when: 540ms; }
+  .skills dl.enter dd { --pace: 1180ms; }
+  .enter .process li { animation: sway .55s .6s backwards; }
+  .enter .process li::before { animation: ripple 1.45s .7s; }
+  .enter .process li:nth-child(2)::before { animation-delay: .9s; }
+  .enter .process li:last-child::before { animation-delay: 1.1s; }
+  @media (hover: hover) and (pointer: fine) {
+    .project-preview:hover img { transform: scale(1.035); }
+    .project-preview:hover { transform: translateY(-3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .opening .petals { translate: calc(var(--x, 0) * 24px) calc(var(--y, 0) * 14px); transition: translate .7s ease-out; }
+}

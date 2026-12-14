@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { cyclePreviewFocus } from "./preview-focus";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRightIcon, CloseIcon } from "./ui-icons";
 
@@ -45,11 +46,12 @@ export function DocumentViewer({ documents }: { documents: PreviewDocument[] }) 
     const opener = trigger.current;
     trigger.current = null;
     setActive(null);
-    opener?.focus();
+    opener?.focus({ preventScroll: true });
   }
 
   return (
     <dialog
+      onKeyDown={cyclePreviewFocus}
       className="document-dialog"
       ref={dialog}
       aria-labelledby="document-preview-title"
@@ -74,7 +76,8 @@ export function DocumentViewer({ documents }: { documents: PreviewDocument[] }) 
               </a>
             </div>
           </header>
-          <div className="dialog-image">
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+          <div className="dialog-image" role="region" aria-label="Document preview" tabIndex={0}>
             <Image src={active.image} alt={`Full preview of ${active.title}`} width={active.width} height={active.height} unoptimized />
           </div>
         </>

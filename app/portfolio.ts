@@ -1,0 +1,91 @@
+export const skills = [
+  { label: "Programming & tools", detail: "Python, JavaScript, Java, C++, Bash, MySQL, Git and GitHub" },
+  { label: "Machine learning", detail: "PyTorch, scikit-learn, neural networks, transformers, cross-attention, computer vision and LLMs" },
+  { label: "Research & data", detail: "Data processing and research synthesis" },
+  { label: "Training & inference", detail: "Exploring the Muon optimizer, FlashAttention-3, multi-GPU training (DDP and FSDP), mixed precision and GPU profiling" },
+];
+
+const certificates = [
+  { title: "Machine Learning A–Z", date: "Nov 2, 2024", dateTime: "2024-11-02", file: "Machine_Learning_Certificate" },
+  { title: "Artificial Intelligence A–Z", date: "Nov 12, 2024", dateTime: "2024-11-12", file: "AI_Certificate" },
+  { title: "Deep Learning A–Z", date: "Jan 1, 2025", dateTime: "2025-01-01", file: "Deep_Learning_Certificate" },
+  { title: "LLM Engineering", date: "Jan 25, 2025", dateTime: "2025-01-25", file: "LLM_Certificate" },
+  { title: "Deep Learning & Computer Vision", date: "Jan 28, 2025", dateTime: "2025-01-28", file: "Computer_Vision" },
+];
+
+export const certificateDocuments = certificates.map(({ title, date, dateTime, file }) => ({
+  title,
+  detail: `Udemy · ${date}`,
+  date,
+  dateTime,
+  pdf: `/certificates/${file}.pdf`,
+  image: `/certificates/${file}.png`,
+  width: 900,
+  height: 670,
+}));
+
+export const contactLinks = [
+  { label: "Email", detail: "temka4705@gmail.com", href: "mailto:temka4705@gmail.com" },
+  { label: "Phone", detail: "+82 10-8089-3208", href: "tel:+821080893208" },
+  { label: "LinkedIn", detail: "Temuujin Gerelt-Och", href: "https://www.linkedin.com/in/temuujin-gerelt-och/", external: true },
+  { label: "GitHub", detail: "Riseikou1", href: "https://github.com/Riseikou1", external: true },
+];
+
+export const projects = [
+  {
+    slug: "research-gap",
+    title: "Research-GAP",
+    field: "Literature analysis",
+    description: "I built a tool that checks a proposed research gap against published papers. It shows the passages that support the claim and the ones that challenge it.",
+    demo: "https://research-gap.site",
+    tech: ["Python", "FastAPI", "OpenAlex", "Next.js"],
+    media: {
+      src: "/projects/research-gap-evidence.webp",
+      alt: "Research GAP finds limited evidence on low-resource languages and clinical validation for retrieval-augmented medical question answering.",
+      width: 1050, height: 617,
+    },
+    question: "How can a researcher check whether a gap in the literature is real?",
+    approach: "A search can miss a paper even when it answers the right question. I used OpenAlex to find papers, then ranked passages by field and section using embeddings. The system fits the most relevant passages into a 7,500-token context window and checks quotations against the source text.",
+    result: "In this example, the question is whether retrieval can reduce hallucinations in multilingual medical answers. The evidence covers parts of the problem, but says less about low-resource languages and clinical validation. I show that distinction alongside the sources so readers can judge the claim themselves.",
+  },
+  {
+    slug: "jarvisnt",
+    title: "Jarvisn’t LLM",
+    field: "Language model training",
+    description: "I adapted nanochat to train a 24-layer Transformer on four NVIDIA H100 GPUs, then built a web chat where people can try the fine-tuned model.",
+    demo: "https://jarvisnt.vercel.app",
+    source: "https://github.com/Riseikou1/Jarvisn-t",
+    tech: ["PyTorch", "BPE", "RunPod", "Next.js"],
+    media: {
+      src: "/projects/jarvisnt.webp",
+      alt: "Jarvisn’t chat interface with a message composer and a notice about the experimental model.",
+      width: 960, height: 620,
+    },
+    question: "What does it take to go from a tokenizer to a working chat model?",
+    approach: "I trained a byte-pair encoding tokenizer with a vocabulary of 32,768 tokens. I used PyTorch to pretrain a decoder-only Transformer with a 2,048-token context window, then fine-tuned it on supervised examples.",
+    result: "I built a RunPod worker to load the model checkpoint from Hugging Face once per process. The worker checks each message and manages how much conversation history fits into the model’s context window. The Next.js chat interface lets people test the result with their own prompts.",
+  },
+  {
+    slug: "hand-tracking",
+    title: "Hand-tracking Canvas",
+    field: "Computer vision",
+    description: "Draw with hand gestures and export your work as a PNG. I built the canvas to process camera frames locally in the browser.",
+    demo: "https://hand-tracking-canvas.vercel.app/",
+    source: "https://github.com/Riseikou1/Hand_Tracking_Canvas",
+    tech: ["Hand tracking", "Canvas", "PNG"],
+    media: {
+      src: "/projects/hand-tracking.webp",
+      alt: "AirDraw canvas with a red brush stroke and a palette of colors.",
+      width: 530, height: 665,
+    },
+    question: "Can a webcam turn a hand movement into a brush stroke?",
+    approach: "I used the camera as a drawing input. The browser processes video frames locally and maps the tracked hand position to a point on the canvas. As the hand moves, those points form a stroke.",
+    result: "The drawing stays separate from the video. You can change the brush color, see the line as you draw, and save the finished canvas as a PNG without including the camera view.",
+  },
+];
+
+export const dealDetection = {
+  title: "Deal Detection",
+  field: "Applied machine learning",
+  description: "I built a system that parses store listings, estimates fair prices with machine learning, and flags items priced below the estimate.",
+};

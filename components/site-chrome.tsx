@@ -1,46 +1,76 @@
+import { contactLinks } from "../app/portfolio";
 import ThemeToggle from "./theme-toggle";
-import { ArrowUpIcon } from "./ui-icons";
+import { MobileMenu } from "./mobile-menu";
+import { ArrowUpIcon, ArrowUpRightIcon } from "./ui-icons";
 
 const sections = [
   { id: "work", label: "Work" },
+  { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
   { id: "credentials", label: "Certificates" },
 ];
 
-export function SiteHeader({ contactPage = false }: { contactPage?: boolean }) {
-  const home = contactPage ? "/" : "";
+function Mark() {
+  return (
+    <svg width="40" height="42" viewBox="0 0 40 42" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M1 1 38 0 40 40 2 42ZM4 4 5 38 36 37 35 4Z" />
+      <path d="M7 7 33 6 32 11 22 11 21 24 17 25 17 11 7 12ZM14 14Q7 16 7 25Q7 37 33 34L33 20 24 20 24 24 29 24 28 30Q10 32 12 23L15 18Z" />
+    </svg>
+  );
+}
 
+export function SiteHeader({ contactPage = false, home = false }: { contactPage?: boolean; home?: boolean }) {
+  const nav = (
+    <nav className="site-nav" aria-label="Main navigation">
+      {sections.map(({ id, label }) => (
+        <a key={id} href={`${home ? "" : "/"}#${id}`}>{label}</a>
+      ))}
+    </nav>
+  );
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="site-top">
-        <header className="site-header wrap" id="top">
-          {/* Use native navigation so these links also work in the vinext Vercel build. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a className="wordmark" href="/" aria-label="Temuujin Gerelt-Och home">
-            <svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" strokeWidth="4" aria-hidden="true">
-              <path d="M16 0v32M0 16h32M8 2.14l16 27.72M2.14 8l27.72 16M2.14 24 29.86 8M8 29.86 24 2.14" />
-            </svg>
-            <span>Temuujin G.</span>
-          </a>
-          <nav className="site-nav" aria-label="Main navigation">
-            {sections.map(({ id, label }) => (
-              <a key={id} href={`${home}#${id}`}>{label}</a>
-            ))}
-            <a href="/contact" aria-current={contactPage ? "page" : undefined}>Contact</a>
-          </nav>
+      <header className="site-header wrap" id="top">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="wordmark" href="/" aria-label="Temuujin Gerelt-Och home">
+          <Mark /><span>Temuujin Gerelt-Och</span>
+        </a>
+        {nav}
+        <div className="header-tools">
           <ThemeToggle />
-        </header>
-      </div>
+          <a className="button button-secondary" href="/contact" aria-current={contactPage ? "page" : undefined}>Contact <ArrowUpRightIcon /></a>
+          <MobileMenu>{nav}</MobileMenu>
+        </div>
+      </header>
     </>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer wrap">
-      <small>© {new Date().getFullYear()} Temuujin Gerelt-Och</small>
-      <a className="text-link" href="#top">Back to top <ArrowUpIcon /></a>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <nav aria-label="Footer">
+            {/* Native navigation also works in the vinext Vercel build. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/work">All work</a>
+            {sections.slice(1).map(({ id, label }) => <a key={id} href={`/#${id}`}>{label}</a>)}
+            <a href="/contact">Contact</a>
+          </nav>
+          <a className="text-link" href="#top">Back to top <ArrowUpIcon /></a>
+        </div>
+        <div className="footer-bottom">
+          <small>© {new Date().getFullYear()} Temuujin Gerelt-Och</small>
+          <div>
+            {contactLinks.map(({ label, detail, href, external }) => (
+              <a key={href} href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
+                {external ? label : detail}{external && <ArrowUpRightIcon />}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }

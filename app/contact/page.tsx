@@ -1,3 +1,4 @@
+import { contactLinks } from "../portfolio";
 import type { Metadata } from "next";
 import { DocumentViewer } from "../../components/document-viewer";
 import { ResumeCard, resumeDocument } from "../../components/resume-card";
@@ -8,13 +9,6 @@ export const metadata: Metadata = {
   title: "Contact — Temuujin Gerelt-Och",
   description: "Get in touch with Temuujin Gerelt-Och about research, AI projects, and collaboration.",
 };
-
-const contactLinks = [
-  { label: "Email", detail: "temka4705@gmail.com", href: "mailto:temka4705@gmail.com" },
-  { label: "Phone", detail: "+82 10-8089-3208", href: "tel:+821080893208" },
-  { label: "LinkedIn", detail: "Temuujin Gerelt-Och", href: "https://www.linkedin.com/in/temuujin-gerelt-och/", external: true },
-  { label: "GitHub", detail: "Riseikou1", href: "https://github.com/Riseikou1", external: true },
-];
 
 export default function Contact() {
   return (
