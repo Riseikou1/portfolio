@@ -5,6 +5,7 @@ import { ArrowUpIcon, ArrowUpRightIcon } from "./ui-icons";
 
 const sections = [
   { id: "work", label: "Work" },
+  { id: "roadmap", label: "Roadmap" },
   { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
   { id: "credentials", label: "Certificates" },
@@ -24,7 +25,7 @@ export function SiteHeader({ contactPage = false, home = false }: { contactPage?
       <header className="site-header wrap" id="top">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="wordmark" href="/" aria-label="Temuujin Gerelt-Och home">
-          <span className="mark" aria-hidden="true" /><span>Temuujin Gerelt-Och</span>
+          <span className="mark" aria-hidden="true">TG</span><span>Temuujin Gerelt-Och</span>
         </a>
         {nav}
         <div className="header-tools">

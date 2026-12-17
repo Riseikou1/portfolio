@@ -3,88 +3,110 @@ import { DocumentViewer } from "../components/document-viewer";
 import { ResumeCard, resumeDocument } from "../components/resume-card";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { ArrowDownIcon, ArrowUpRightIcon } from "../components/ui-icons";
-import { Branch, Lake, Petals } from "../components/ink-art";
-import { InkText } from "../components/ink-text";
 import { Preview, ProjectDetails } from "../components/projects";
-import { Motion } from "../components/motion";
 import { Skills } from "../components/skills";
-import { projects, certificateDocuments } from "./portfolio";
+import { featuredProjects, certificateDocuments } from "./portfolio";
+
+const milestones = [
+  {
+    title: "Foundations",
+    detail: "Software engineering at Kookmin University",
+    href: "#about",
+  },
+  {
+    title: "Applied AI",
+    detail: "Research-GAP and Jarvisn’t LLM",
+    href: "#work",
+  },
+  {
+    title: "Research direction",
+    detail: "Multimodal AI and world models",
+    href: "#research-interests",
+  },
+];
 
 function Opening() {
   return (
-    <div className="opening" data-scene="">
-      <link rel="preload" href="/ink/diffusion.webp" as="image" media="(prefers-reduced-motion: no-preference)" />
-      <Lake priority />
-      <Petals />
-      <div className="masthead">
-        <SiteHeader home />
-        <section className="hero wrap" aria-labelledby="intro-title" id="main-content" tabIndex={-1}>
-          <h1 id="intro-title" aria-label="Temuujin Gerelt-Och"><InkText>Temuujin</InkText><span className="period">.</span></h1>
-          <div className="hero-copy">
-            <p className="eyebrow"><InkText>AI Researcher</InkText></p>
-            <p className="statement"><InkText>I build research tools and train language models.</InkText></p>
-            <p className="intro"><InkText>I study AI and data science at Kookmin University in Seoul, South Korea.</InkText></p>
-            <div className="actions">
-              <a className="button button-primary" href="#work">View work <ArrowDownIcon /></a>
-              <a className="text-link" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
-                Résumé <ArrowUpRightIcon />
-              </a>
-            </div>
-          </div>
-          <ul className="interests" aria-label="Research interests">
-            <li>Language models</li>
-            <li>Multimodal AI</li>
-            <li>World models</li>
-          </ul>
-        </section>
-      </div>
-      <div className="work-intro" id="work" tabIndex={-1}>
-        <div className="wrap" data-group="">
-          <h2 id="work-title"><InkText>Selected work</InkText></h2>
-          <p><InkText>Three projects exploring how machines read papers, learn language, and follow human movement.</InkText></p>
+    <div className="wrap hero">
+      <section className="hero-copy" aria-labelledby="intro-title">
+        <p className="eyebrow hero-role">AI &amp; software engineering student</p>
+        <h1 id="intro-title">Temuujin <em>Gerelt-Och</em></h1>
+        <p className="statement">I train language models and build tools for research.</p>
+        <p className="intro">Kookmin University · Seoul, South Korea</p>
+        <div className="actions">
+          <a className="button button-primary" href="#work">Explore my work <ArrowDownIcon /></a>
+          <a className="text-link" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">
+            Résumé <ArrowUpRightIcon />
+          </a>
         </div>
-      </div>
+      </section>
+      <Roadmap />
     </div>
   );
 }
 
 function Work() {
   return (
-    <section aria-labelledby="work-title">
-      {projects.map((project, index) => (
-        <article className={`featured ${project.slug}`} key={project.slug} data-scene="">
-          <div className="work-stage">
-            <Branch index={index} />
-            <Petals />
-            <div className="project-grid">
-              <div className="media"><Preview project={project} /></div>
-              <ProjectDetails project={project} index={index} featured />
-            </div>
-          </div>
-        </article>
-      ))}
-      <div className="all-work" data-group="">
+    <section className="wrap section selected" id="work" aria-labelledby="work-title" tabIndex={-1}>
+      <div className="section-heading">
+        <h2 id="work-title">Selected work</h2>
         {/* Native navigation also works in the vinext Vercel build. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="button button-secondary" href="/work">All work <ArrowUpRightIcon /></a>
+        <a className="text-link" href="/work">All projects <ArrowUpRightIcon /></a>
       </div>
+      <div className="featured-grid">
+        {featuredProjects.map((project, index) => {
+          const lead = index === 0;
+          const media = <div className="featured-media"><Preview project={project} /></div>;
+          const details = <ProjectDetails project={project} featured />;
+          return (
+            <article className={`featured-card ${project.slug}${lead ? " featured-lead" : ""}`} key={project.slug}>
+              {lead ? <>{details}{media}</> : <>{media}{details}</>}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function Roadmap() {
+  return (
+    <section className="roadmap" id="roadmap" aria-labelledby="roadmap-title" tabIndex={-1}>
+      <h2 id="roadmap-title" className="eyebrow">Roadmap</h2>
+      {/* Safari can drop list semantics for lists that hide their native markers. */}
+      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+      <ol className="roadmap-stops" role="list">
+        {milestones.map(({ title, detail, href }, index) => (
+          <li key={title}>
+            <a href={href}>
+              <span className="roadmap-number" aria-hidden="true">0{index + 1}</span>
+              <span><strong>{title}</strong><small>{detail}</small></span>
+              <ArrowUpRightIcon />
+            </a>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
 function Profile() {
   return (
-    <section className="section profile" id="about" aria-labelledby="about-title" tabIndex={-1} data-scene="">
-      <Petals />
+    <section className="section profile" id="about" aria-labelledby="about-title" tabIndex={-1}>
       <div className="wrap">
         <div className="portrait">
           <Image src="/portrait-new.png" alt="Temuujin working on a laptop" width={1086} height={1448} unoptimized />
         </div>
-        <div data-group="">
-          <h2 id="about-title"><InkText>About me</InkText></h2>
-          <p><InkText>I’m Temuujin, a software engineering student at Kookmin University in Seoul. I like working across the whole process, from preparing training data to building an interface where people can try the model.</InkText></p>
-          <p><InkText>My research interests are multimodal generative models and world models. I’m curious about how a model can connect what it sees with language and predict what happens next.</InkText></p>
-          <a className="button button-primary" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">View résumé <ArrowUpRightIcon /></a>
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p>I’m a software engineering student at Kookmin University. I like working across the whole process, from preparing training data to building an interface where people can try the model.</p>
+          <p>In Research-GAP, I focus on tracing claims back to source passages. In Jarvisn’t, I worked on tokenization, model training, and serving the model through a web chat.</p>
+          <div className="profile-research" id="research-interests" tabIndex={-1}>
+            <h3>Research interests</h3>
+            <p>I’m interested in multimodal and world models, particularly how they connect what they see with language and predict what happens next.</p>
+          </div>
+          <a className="button button-secondary" href={resumeDocument.pdf} target="_blank" rel="noreferrer" data-document-preview="">View résumé <ArrowUpRightIcon /></a>
         </div>
       </div>
     </section>
@@ -93,13 +115,13 @@ function Profile() {
 
 function Credentials() {
   return (
-    <section className="section wrap" id="credentials" aria-labelledby="certificates-title" tabIndex={-1}>
-      <div data-group=""><h2 id="certificates-title"><InkText>Résumé &amp; certificates</InkText></h2></div>
+    <section className="section wrap credentials" id="credentials" aria-labelledby="certificates-title" tabIndex={-1}>
+      <h2 id="certificates-title">Résumé &amp; certificates</h2>
       <div className="documents">
-        <div data-group=""><ResumeCard /></div>
+        <ResumeCard />
         <ul className="certificate-gallery">
           {certificateDocuments.map(({ title, date, dateTime, pdf, previewImage, width, height }) => (
-            <li key={pdf} data-group="">
+            <li key={pdf}>
               <a href={pdf} target="_blank" rel="noreferrer" data-document-preview="" aria-label={`Preview ${title} certificate`}>
                 <div className="certificate-image">
                   <Image src={previewImage} alt="" width={width} height={height} unoptimized />
@@ -120,25 +142,25 @@ function Credentials() {
 export default function Home() {
   return (
     <>
-      <main>
+      <SiteHeader home />
+      <main id="main-content" tabIndex={-1}>
         <Opening />
         <Work />
         <Skills />
         <Profile />
         <Credentials />
-        <section className="contact-cta" aria-labelledby="get-in-touch" data-scene="">
-          <Lake moon />
-          <Petals />
-          <div className="wrap" data-group="">
-            <h2 id="get-in-touch"><InkText>Get in touch</InkText></h2>
-            <p><InkText>I’d like to hear about research projects and opportunities to collaborate.</InkText></p>
+        <section className="contact-cta" aria-labelledby="get-in-touch">
+          <div className="wrap">
+            <div>
+              <h2 id="get-in-touch">Get in touch</h2>
+              <p>I’m interested in research projects and opportunities to collaborate.</p>
+            </div>
             <a className="button button-primary" href="/contact">Contact <ArrowUpRightIcon /></a>
           </div>
         </section>
       </main>
       <SiteFooter />
       <DocumentViewer documents={[resumeDocument, ...certificateDocuments]} />
-      <Motion />
     </>
   );
 }

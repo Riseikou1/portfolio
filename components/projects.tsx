@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { projects } from "../app/portfolio";
 import { DocumentViewer } from "./document-viewer";
-import { InkText } from "./ink-text";
 import { ProjectPreview } from "./project-preview";
 import { ArrowDownIcon, ArrowUpRightIcon } from "./ui-icons";
 
@@ -59,6 +58,15 @@ type ProjectLinksProps =
   | { project: Project; study?: boolean }
   | { project: Pick<Project, "title" | "demo" | "source">; study: false };
 
+function ProjectExternalLinks({ project, primary = false }: { project: Pick<Project, "title" | "demo" | "source">; primary?: boolean }) {
+  return (
+    <>
+      <a className={primary ? "button button-primary" : "text-link"} href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo for ${project.title}`}>Live demo <ArrowUpRightIcon /></a>
+      {project.source && <a className="text-link" href={project.source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${project.title}`}>GitHub <ArrowUpRightIcon /></a>}
+    </>
+  );
+}
+
 export function ProjectLinks(props: ProjectLinksProps) {
   const { project } = props;
   const showStudy = props.study !== false;
@@ -67,21 +75,24 @@ export function ProjectLinks(props: ProjectLinksProps) {
     <div className="actions">
       {showStudy && <a className="button button-primary" href={`/work/${props.project.slug}`}>Case study <ArrowUpRightIcon /></a>}
       {showStudy && <PortfolioDownload project={props.project} />}
-      <a className={showStudy ? "text-link" : "button button-primary"} href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo for ${project.title}`}>Live demo <ArrowUpRightIcon /></a>
-      {project.source && <a className="text-link" href={project.source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${project.title}`}>GitHub <ArrowUpRightIcon /></a>}
+      <ProjectExternalLinks project={project} primary={!showStudy} />
     </div>
   );
 }
 
-export function ProjectDetails({ project, index, featured, heading: Heading = "h3" }: { project: Project; index: number; featured?: boolean; heading?: "h2" | "h3" }) {
+export function ProjectDetails({ project, featured, heading: Heading = "h3" }: { project: Project; featured?: boolean; heading?: "h2" | "h3" }) {
   return (
     <div className="project-details">
-      <p className="eyebrow"><span>0{index + 1}</span> <span><InkText>{project.field}</InkText></span></p>
-      <Heading><a href={`/work/${project.slug}`}><InkText>{project.title}</InkText></a></Heading>
-      <p><InkText>{project.description}</InkText></p>
-      <ul className="tech">{project.tech.map(tag => <li key={tag}>{tag}</li>)}</ul>
-      <ProjectLinks project={project} study={!featured} />
-      {featured && <a className="story" href={`/work/${project.slug}`}>Case study <ArrowUpRightIcon /></a>}
+      <p className="eyebrow">{project.field}</p>
+      <Heading><a href={`/work/${project.slug}`}>{project.title}</a></Heading>
+      <p>{project.description}</p>
+      <ul className="tech" aria-label="Technologies">{project.tech.map(tag => <li key={tag}>{tag}</li>)}</ul>
+      {featured ? (
+        <div className="featured-links">
+          <a className="text-link" href={`/work/${project.slug}`} aria-label={`Case study for ${project.title}`}>Case study <ArrowUpRightIcon /></a>
+          <ProjectExternalLinks project={project} />
+        </div>
+      ) : <ProjectLinks project={project} />}
     </div>
   );
 }

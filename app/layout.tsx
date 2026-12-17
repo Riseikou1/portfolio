@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
 import "./skills.css";
-import "./motion.css";
 import { ThemeProvider } from "../components/theme-provider";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
-  const image = `${protocol}://${host}/og.png`;
-  const title = "Temuujin Gerelt-Och — AI Researcher & Software Engineering Student";
-  const description = "Portfolio of Temuujin Gerelt-Och. Exploring research, machine learning, and intelligent systems.";
+  const image = `${protocol}://${host}/og-portfolio.jpg`;
+  const title = "Temuujin Gerelt-Och — AI & Software Engineering Student";
+  const description = "Selected projects by Temuujin Gerelt-Och, a software engineering student at Kookmin University. Language model training, research tools, and applied machine learning.";
   return {
     title,
     description,
@@ -33,30 +32,19 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#151515" />
+        <meta name="theme-color" content="#f7f5ef" />
         <script dangerouslySetInnerHTML={{ __html: `
-          try {
-            if (localStorage.getItem("portfolio-theme") === "light") {
-              document.documentElement.dataset.theme = "light";
-            }
-          } catch {}
-          try {
-            if (location.pathname === "/" && !location.hash &&
-                performance.getEntriesByType("navigation")[0]?.type !== "back_forward" &&
-                !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              const root = document.documentElement;
-              const events = ["scroll", "pointerdown", "keydown", "focusin"];
-              const settle = () => {
-                root.classList.remove("arrive");
-                events.forEach(type => window.removeEventListener(type, settle));
-              };
-              events.forEach(type => window.addEventListener(type, settle, { passive: true }));
-              root.classList.add("arrive");
-              setTimeout(settle, 3600);
-            }
-          } catch {}
+          (() => {
+            let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            try {
+              const saved = localStorage.getItem("portfolio-theme");
+              if (saved === "light" || saved === "dark") theme = saved;
+            } catch {}
+            document.documentElement.dataset.theme = theme;
+            document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#181a17" : "#f7f5ef");
+          })();
         ` }} />
       </head>
       <body>

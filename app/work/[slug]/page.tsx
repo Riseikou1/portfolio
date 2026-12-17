@@ -22,14 +22,19 @@ export default async function CaseStudy({ params }: Props) {
     <>
       <SiteHeader />
       <main className={`wrap study section ${project.slug}`} id="main-content" tabIndex={-1}>
-        <p className="eyebrow">{project.field}</p>
-        <h1>{project.title}</h1>
-        <div className="study-grid">
+        <div className="study-header">
+          <p className="eyebrow">{project.field}</p>
+          <h1>{project.title}</h1>
+          <p>{project.description}</p>
+          <ProjectLinks project={project} study={false} />
+        </div>
+        <div className="study-grid study-body">
           <div>
             <h2>{project.question}</h2>
+            <h3>Approach</h3>
             <p>{project.approach}</p>
+            <h3>Result</h3>
             <p>{project.result}</p>
-            <ProjectLinks project={project} study={false} />
           </div>
           <div className="media"><Preview project={project} /></div>
         </div>

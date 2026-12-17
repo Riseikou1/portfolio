@@ -56,6 +56,7 @@ function projectPortfolio(file: string, pageCount: number, summary: string) {
 export const projects = [
   {
     slug: "research-gap",
+    featured: true,
     title: "Research-GAP",
     field: "Literature analysis",
     description: "I built a tool that checks a proposed research gap against published papers. It shows the passages that support the claim and the ones that challenge it.",
@@ -73,6 +74,7 @@ export const projects = [
   },
   {
     slug: "jarvisnt",
+    featured: true,
     title: "Jarvisn’t LLM",
     field: "Language model training",
     description: "I adapted nanochat to train a 24-layer Transformer on four NVIDIA H100 GPUs, then built a web chat where people can try the fine-tuned model.",
@@ -88,6 +90,24 @@ export const projects = [
     question: "What does it take to go from a tokenizer to a working chat model?",
     approach: "I trained a byte-pair encoding tokenizer with a vocabulary of 32,768 tokens. I used PyTorch to pretrain a decoder-only Transformer with a 2,048-token context window, then fine-tuned it on supervised examples.",
     result: "I built a RunPod worker to load the model checkpoint from Hugging Face once per process. The worker checks each message and manages how much conversation history fits into the model’s context window. The Next.js chat interface lets people test the result with their own prompts.",
+  },
+  {
+    slug: "portfolio-template",
+    featured: true,
+    title: "Portfolio Design Template",
+    field: "Frontend engineering",
+    description: "I turned my original portfolio into an open-source template with responsive layouts, two themes, and dedicated project case studies.",
+    demo: "https://designportfolio-six-zeta.vercel.app/",
+    source: "https://github.com/Riseikou1/design_portfolio",
+    tech: ["React", "TypeScript", "vinext"],
+    media: {
+      src: "/projects/portfolio-template.webp",
+      alt: "The template homepage with a large introduction, ink-wash landscape, and links to selected work and a résumé.",
+      width: 1200, height: 792,
+    },
+    question: "How can a personal portfolio become a starting point for someone else’s site?",
+    approach: "I published the original design as an MIT-licensed React and TypeScript project. Project descriptions, skills, and contact links live in one data file, and shared components handle the header, project previews, and document viewers.",
+    result: "The live demo shows how an introduction, project case studies, a résumé, and certificates fit together. The repository documents how to replace the content and media. The template includes light and dark modes and respects reduced-motion preferences.",
   },
   {
     slug: "hand-tracking",
@@ -107,6 +127,8 @@ export const projects = [
     result: "The drawing stays separate from the video. You can change the brush color, see the line as you draw, and save the finished canvas as a PNG without including the camera view.",
   },
 ];
+
+export const featuredProjects = projects.filter(project => project.featured);
 
 export const dealDetection = {
   title: "Deal Detection",
