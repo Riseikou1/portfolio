@@ -100,7 +100,7 @@ export const projects = [
     media: {
       src: "/projects/hand-tracking.webp",
       alt: "AirDraw canvas with a red brush stroke and a palette of colors.",
-      width: 530, height: 665,
+      width: 1200, height: 750,
     },
     question: "Can a webcam turn a hand movement into a brush stroke?",
     approach: "I used the camera as a drawing input. The browser processes video frames locally and maps the tracked hand position to a point on the canvas. As the hand moves, those points form a stroke.",
@@ -112,4 +112,11 @@ export const dealDetection = {
   title: "Deal Detection",
   field: "Applied machine learning",
   description: "I built a system that parses store listings, estimates fair prices with machine learning, and flags items priced below the estimate.",
+  demo: "https://dealfinder-nu.vercel.app/",
+  source: "https://github.com/Riseikou1/deal_finder",
+  media: {
+    src: "/projects/deal-finder.webp",
+    alt: "Deal Finder homepage with a shopping search and suggested product categories.",
+    width: 1200, height: 750,
+  },
 };

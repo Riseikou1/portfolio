@@ -307,8 +307,6 @@ p { text-wrap: pretty; }
   gap: 7%;
 }
 .study-grid { grid-template-columns: minmax(0,1fr) 55%; }
-.hand-tracking .media { width: min(85%, 51vh, 530px); justify-self: center; }
-.hand-tracking .project-grid .media { margin-inline: auto; width: 61%; }
 .collection .eyebrow > span:first-child { margin-right: 1em; color: var(--accent); }
 .project-details h3, .collection article h2 { margin-block: .45em .3em; font-size: clamp(2.8rem,4.5vw,5.1rem); }
 .project-details .eyebrow { font-size: .73rem; }
@@ -318,21 +316,20 @@ p { text-wrap: pretty; }
 .project-preview {
   display: block;
   position: relative;
+  aspect-ratio: 8 / 5;
   overflow: hidden;
   border-radius: 1px;
   box-shadow: var(--preview-shadow);
   cursor: zoom-in;
-  background: var(--surface);
+  background: var(--preview-background);
   transition: transform .28s ease-out;
 }
-.project-preview img { width: 100%; transition: transform .3s ease-out; }
+.project-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease-out; }
 .project-preview span { position: absolute; top: 12px; right: 12px; background: var(--paper); }
 .all-work { text-align: center; padding-block: 36px clamp(72px,10svh,132px); }
 .all-work .button { background-color: var(--paper); }
 .collection h1 { margin-bottom: .55em; }
 .collection article { border-top: 1px solid var(--line); padding-block: 4rem; grid-template-columns: 39% minmax(0,1fr); }
-.collection .hand-tracking .media { width: min(80%, 300px); }
-.collection article:last-child .project-details { grid-column: 1 / -1; }
 .collection p:not(.eyebrow) { max-width: 54ch; }
 .study h1 { margin-block: .35em .6em; }
 .study-grid h2 { font-size: clamp(2rem,3vw,3.4rem); line-height: 1.1; }
@@ -546,7 +543,6 @@ body:has(.document-dialog[open]) {
   .collection article, .documents { grid-template-columns: minmax(0,1fr); gap: 38px; }
   .study-grid, .collection article { max-width: 680px; margin-inline: auto; }
   .project-details p:not(.eyebrow), .study-grid p { max-width: 55ch; }
-  .hand-tracking .media { width: min(78%,360px); }
   .profile .wrap { gap: 6%; }
   .resume-card { max-width: 440px; }
   .contact-layout { gap: 6%; }

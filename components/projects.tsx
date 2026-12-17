@@ -55,12 +55,19 @@ export function ProjectPortfolio({ project }: { project: Project }) {
   );
 }
 
-export function ProjectLinks({ project, study = true }: { project: Project; study?: boolean }) {
+type ProjectLinksProps =
+  | { project: Project; study?: boolean }
+  | { project: Pick<Project, "title" | "demo" | "source">; study: false };
+
+export function ProjectLinks(props: ProjectLinksProps) {
+  const { project } = props;
+  const showStudy = props.study !== false;
+
   return (
     <div className="actions">
-      {study && <a className="button button-primary" href={`/work/${project.slug}`}>Case study <ArrowUpRightIcon /></a>}
-      {study && <PortfolioDownload project={project} />}
-      <a className={study ? "text-link" : "button button-primary"} href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo for ${project.title}`}>Live demo <ArrowUpRightIcon /></a>
+      {showStudy && <a className="button button-primary" href={`/work/${props.project.slug}`}>Case study <ArrowUpRightIcon /></a>}
+      {showStudy && <PortfolioDownload project={props.project} />}
+      <a className={showStudy ? "text-link" : "button button-primary"} href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo for ${project.title}`}>Live demo <ArrowUpRightIcon /></a>
       {project.source && <a className="text-link" href={project.source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${project.title}`}>GitHub <ArrowUpRightIcon /></a>}
     </div>
   );

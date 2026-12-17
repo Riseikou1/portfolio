@@ -1,5 +1,6 @@
 import { dealDetection, projects } from "../portfolio";
-import { Preview, ProjectDetails } from "../../components/projects";
+import { ProjectPreview } from "../../components/project-preview";
+import { Preview, ProjectDetails, ProjectLinks } from "../../components/projects";
 import { SiteFooter, SiteHeader } from "../../components/site-chrome";
 
 export const metadata = { title: "All work — Temuujin Gerelt-Och" };
@@ -17,10 +18,12 @@ export default function Work() {
           </article>
         ))}
         <article>
+          <div className="media"><ProjectPreview title={dealDetection.title} {...dealDetection.media} /></div>
           <div className="project-details">
-            <p className="eyebrow">04 &nbsp; / &nbsp; {dealDetection.field}</p>
+            <p className="eyebrow"><span>0{projects.length + 1}</span> <span>{dealDetection.field}</span></p>
             <h2>{dealDetection.title}</h2>
             <p>{dealDetection.description}</p>
+            <ProjectLinks project={dealDetection} study={false} />
           </div>
         </article>
       </main>
