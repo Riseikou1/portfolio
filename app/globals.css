@@ -10,6 +10,7 @@
   --ink: #22241f;
   --muted: #595b51;
   --accent: #a53722;
+  --logo-red: #b3261a;
   --primary: #242620;
   --primary-ink: #fffdf7;
   --primary-hover: #484a3e;
@@ -35,6 +36,7 @@
   --ink: #f2efe4;
   --muted: #b5b4a7;
   --accent: #f3967c;
+  --logo-red: #ff5945;
   --primary: #ebe7db;
   --primary-ink: #1e211a;
   --primary-hover: #fff9e9;
@@ -48,6 +50,7 @@
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   display: flex;
   flex-direction: column;
@@ -137,15 +140,12 @@ p { text-wrap: pretty; }
 }
 .wordmark { margin-right: auto; gap: 11px; font-size: .9rem; font-weight: 670; letter-spacing: -.015em; }
 .mark {
-  display: grid;
-  place-content: center;
-  width: 34px;
-  aspect-ratio: 1;
-  border-radius: 5px;
-  background: var(--primary);
-  color: var(--primary-ink);
-  font: 550 .8rem var(--mono);
-  letter-spacing: -.08em;
+  flex: none;
+  width: 46px;
+  aspect-ratio: 56 / 48;
+  background: var(--logo-red);
+  mask: url(/gt.svg) center / contain no-repeat;
+  transform: rotate(-3deg);
 }
 .site-nav { gap: clamp(15px, 2vw, 30px); }
 .site-nav a { display: flex; align-items: center; min-height: 44px; font-size: .9rem; color: var(--muted); }
@@ -590,6 +590,7 @@ body:has(.document-dialog[open]) { overflow: hidden; }
   .certificate-gallery li { padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .button, .project-preview img, .roadmap-stops a { transition: none; }
   .project-preview:hover img, .roadmap-stops a:is(:hover,:focus-visible) { transform: none; }
 }
