@@ -22,7 +22,7 @@ export function SiteHeader({ contactPage = false, home = false }: { contactPage?
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="site-header wrap" id="top">
+      <header className="site-header wrap">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="wordmark" href="/" aria-label="Temuujin Gerelt-Och home">
           <span className="mark" aria-hidden="true" /><span>Temuujin Gerelt-Och</span>

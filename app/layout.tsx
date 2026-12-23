@@ -47,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           })();
         ` }} />
       </head>
-      <body>
+      <body id="top">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
