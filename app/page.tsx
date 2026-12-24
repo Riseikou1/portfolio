@@ -52,19 +52,19 @@ function Work() {
         <h2 id="work-title">Selected work</h2>
         {/* Native navigation also works in the vinext Vercel build. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="text-link" href="/work">All projects <ArrowUpRightIcon /></a>
+        <a className="button button-secondary" href="/work">All projects <ArrowUpRightIcon /></a>
       </div>
-      <div className="featured-grid">
-        {featuredProjects.map((project, index) => {
-          const lead = index === 0;
-          const media = <div className="featured-media"><Preview project={project} /></div>;
-          const details = <ProjectDetails project={project} featured />;
-          return (
-            <article className={`featured-card ${project.slug}${lead ? " featured-lead" : ""}`} key={project.slug}>
-              {lead ? <>{details}{media}</> : <>{media}{details}</>}
-            </article>
-          );
-        })}
+      <div className="featured-list">
+        {featuredProjects.map(project => (
+          <article className={`featured-card ${project.slug}`} key={project.slug}>
+            <ProjectDetails project={project} featured />
+            <div className="featured-media"><Preview project={project} /></div>
+          </article>
+        ))}
+      </div>
+      <div className="featured-footer">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="button button-primary" href="/work">All projects <ArrowUpRightIcon /></a>
       </div>
     </section>
   );

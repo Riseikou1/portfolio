@@ -54,14 +54,17 @@ export function ProjectPortfolio({ project }: { project: Project }) {
   );
 }
 
+type ExternalProject = Pick<Project, "title" | "demo" | "demoLabel" | "source">;
+
 type ProjectLinksProps =
   | { project: Project; study?: boolean }
-  | { project: Pick<Project, "title" | "demo" | "source">; study: false };
+  | { project: ExternalProject; study: false };
 
-function ProjectExternalLinks({ project, primary = false }: { project: Pick<Project, "title" | "demo" | "source">; primary?: boolean }) {
+function ProjectExternalLinks({ project, primary = false }: { project: ExternalProject; primary?: boolean }) {
+  const demoLabel = project.demoLabel ?? "Live demo";
   return (
     <>
-      <a className={primary ? "button button-primary" : "text-link"} href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo for ${project.title}`}>Live demo <ArrowUpRightIcon /></a>
+      <a className={primary ? "button button-primary" : "text-link"} href={project.demo} target="_blank" rel="noreferrer" aria-label={`${demoLabel} for ${project.title}`}>{demoLabel} <ArrowUpRightIcon /></a>
       {project.source && <a className="text-link" href={project.source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${project.title}`}>GitHub <ArrowUpRightIcon /></a>}
     </>
   );
